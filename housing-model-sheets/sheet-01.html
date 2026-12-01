@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Housing Model 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>@page{size:420mm 297mm;margin:0}*{margin:0;padding:0}html,body{background:#fff}.sheet{width:1587px;height:1123px;margin:0 auto;background:#fff;position:relative;overflow:hidden}svg{display:block}</style>
+</head><body>
+<div class="sheet"><svg id="sv" width="1587" height="1123" viewBox="0 0 1587 1123"></svg></div>
+<script src="sk.js"></script>
+<script>
+document.fonts.load('16px "Architects Daughter"').then(draw, draw);
+function draw(){
+sheetDefs();
+const svg = document.getElementById('sv');
+frame(svg, 'HOUSING COMPONENTS', 'Private houses · shared sehan · centralized commercial area · women\'s tailoring centre', '01');
+const M = K(svg);
+[414, 794, 1174].forEach(x => M.line(x, 140, x, 1040, .8, '2 5'));
+
+/* ---------------- 1 PRIVATE RESIDENTIAL HOUSING ---------------- */
+(function () {
+  const C = K(svg, 44, 150);
+  C.heading(0, 22, '1', 'PRIVATE RESIDENTIAL HOUSE', 350);
+  C.text(34, 52, 'one family = one independent house', { size: 13, a: 'start' });
+  // two houses side by side
+  const house = (ox, oy, name) => { const H = C.sub(ox, oy);
+    H.room(0, 0, 140, 300);
+    H.line(0, 110, 140, 110, 2.2); H.line(0, 190, 70, 190, 2.2); H.line(95, 190, 140, 190, 2.2);
+    H.line(70, 110, 70, 190, 2.2); H.line(95, 110, 95, 190, 2.2); H.line(95, 155, 140, 155, 2.2);
+    H.door(73, 110, 20, 'h', -1); H.gap(70, 132, 18, 'v'); H.door(95, 116, 18, 'v', 1);
+    H.win(54, 0, 34, 'h'); H.win(22, 300, 34, 'h'); H.door(96, 300, 26, 'h', -1);
+    H.bed(12, 14, 48, 70); H.text(104, 64, 'BED', { size: 12 });
+    H.counter(4, 116, 14, 68); H.stove(9, 128); H.text(44, 156, 'KITCHEN', { size: 10.5 });
+    H.wc(118, 132); H.text(118, 150, 'WC', { size: 10 });
+    H.stair(99, 159, 38, 28, 6, false); H.text(118, 204, 'stair', { size: 10 });
+    H.charpai(14, 214, 28, 56); H.rect(60, 270, 44, 14, 1); H.text(84, 236, 'LIVING', { size: 12 });
+    H.text(70, 326, name, { size: 12 });
+    H.arrow(109, 352, 109, 304, 1.1);
+  };
+  house(40, 90, 'HOUSE A · family 1'); house(180, 90, 'HOUSE B · family 2');
+  C.line(180, 90, 180, 390, 5.5);
+  C.text(180, 74, 'solid party wall = privacy', { size: 12 }); C.arrow(180, 78, 180, 92, 1);
+  C.text(149, 465, 'own entrance for each house', { size: 12 });
+  C.line(20, 450, 340, 450, .8, '6 4'); C.text(30, 444, 'STREET', { size: 10, a: 'start' });
+
+  // section: built ground floor + future floor
+  const S = C.sub(30, 520);
+  S.text(150, 0, 'SECTION · room to grow', { size: 14, bold: 1 });
+  S.ground(0, 310, 160);
+  [[20, 'A'], [160, 'B']].forEach(([x]) => {
+    S.rect(x, 95, 130, 65, 2); S.rect(x, 30, 130, 65, 1, { 'stroke-dasharray': '6 4' });
+    S.line(x + 92, 160, x + 122, 95, 1); for (let i = 1; i < 6; i++) S.line(x + 92 + i * 5, 160 - i * 10.8, x + 97 + i * 5, 160 - i * 10.8, .7);
+    S.fig(x + 40, 160, 38); S.fig(x + 62, 160, 30, { dress: 1 });
+  });
+  S.line(150, 30, 150, 160, 4);
+  S.text(85, 68, 'future room', { size: 12 }); S.text(225, 68, 'future room', { size: 12 });
+  S.label(268, 120, 318, 96, 'stair', { a: 'start' });
+  S.text(85, 186, 'built now', { size: 12 }); S.text(225, 186, 'built now', { size: 12 });
+
+  const N = C.sub(14, 760);
+  ['independent private living for each family', 'rooms planned to household size', 'no shared rooms between households', 'roof + stair kept for future expansion']
+    .forEach((s, i) => { N.line(0, i * 26 - 4, 10, i * 26 - 4, 1.2); N.text(18, i * 26, s, { size: 13, a: 'start' }); });
+})();
+
+/* ---------------- 2 SHARED SEHAN ---------------- */
+(function () {
+  const C = K(svg, 424, 150);
+  C.heading(0, 22, '2', 'SHARED SEHAN / COURTYARD', 350);
+  C.text(34, 52, 'between selected houses', { size: 13, a: 'start' });
+  const P = C.sub(20, 90);
+  const hs = [[0, 0, 'HOUSE 1', 'r'], [0, 100, 'HOUSE 2', 'r'], [230, 0, 'HOUSE 3', 'l'], [230, 100, 'HOUSE 4', 'l']];
+  P.dots(110, 0, 120, 200);
+  hs.forEach(([x, y, n, side]) => { P.hatch(x, y, 110, 100); P.room(x, y, 110, 100, 2.2);
+    P.white(x + 26, y + 40, 58, 20); P.text(x + 55, y + 55, n, { size: 12 });
+    if (side === 'r') { P.door(110, y + 60, 22, 'v', -1); P.arrow(-16, y + 80, -2, y + 80, 1); }
+    else { P.door(230, y + 18, 22, 'v', 1); P.arrow(356, y + 80, 342, y + 80, 1); } });
+  P.line(110, 0, 230, 0, 1, '5 4'); P.line(110, 200, 230, 200, 1, '5 4');
+  P.white(127, 6, 86, 18); P.text(170, 20, 'SHARED SEHAN', { size: 12, bold: 1 });
+  P.tree(170, 100, 20); P.charpai(124, 132, 24, 44); P.top(160, 156, 5); P.top(178, 150, 5);
+  P.top(140, 60, 4); P.top(200, 58, 4); P.top(210, 80, 3.3); P.circle(190, 70, 2.6, 1); // children + ball
+  P.top(130, 120, 5);
+  // legend
+  const G = C.sub(30, 316);
+  G.hatch(0, 0, 26, 16, { stroke: 1 }); G.text(34, 13, 'private house', { size: 12, a: 'start' });
+  G.dots(130, 0, 26, 16); G.rect(130, 0, 26, 16, 1, { 'stroke-dasharray': '3 2' }); G.text(164, 13, 'shared sehan', { size: 12, a: 'start' });
+  G.arrow(250, 8, 266, 8, 1); G.text(270, 13, 'own street\nentry', { size: 11, a: 'start' });
+
+  // section through houses and sehan
+  const S = C.sub(10, 400);
+  S.text(170, 0, 'SECTION · house → sehan → house', { size: 14, bold: 1 });
+  S.ground(0, 340, 170);
+  S.hatch(0, 90, 95, 80); S.rect(0, 90, 95, 80, 2); S.white(80, 120, 18, 50); S.line(95, 120, 95, 170, .8, '3 2');
+  S.hatch(245, 90, 95, 80); S.rect(245, 90, 95, 80, 2); S.white(242, 120, 18, 50); S.line(245, 120, 245, 170, .8, '3 2');
+  S.line(170, 170, 170, 112, 1.6); S.path('M140 112 Q150 72 170 74 Q196 70 202 108 Q190 124 170 116 Q150 126 140 112 Z', 1);
+  S.rect(112, 150, 40, 6, 1); S.line(114, 156, 114, 170, 1); S.line(150, 156, 150, 170, 1);
+  S.sit(118, 152, 26); S.fig(212, 170, 22, { arm: 'up' }); S.fig(232, 170, 19, { arm: 'up' }); S.circle(222, 136, 3, 1);
+  S.fig(190, 170, 34, { dress: 1 });
+  S.line(0, 56, 95, 56, .8); S.line(95, 56, 245, 56, .8); S.line(245, 56, 340, 56, .8);
+  [0, 95, 245, 340].forEach(x => S.line(x, 50, x, 62, .8));
+  S.text(47, 48, 'PRIVATE', { size: 12 }); S.text(170, 48, 'SHARED', { size: 12, bold: 1 }); S.text(292, 48, 'PRIVATE', { size: 12 });
+  S.text(170, 196, 'door + threshold link each house to the sehan', { size: 12 });
+
+  const N = C.sub(14, 640);
+  ['shared outdoor family activities', 'children play in view of the homes', 'neighbouring families meet daily', 'house stays private · sehan is shared']
+    .forEach((s, i) => { N.line(0, i * 26 - 4, 10, i * 26 - 4, 1.2); N.text(18, i * 26, s, { size: 13, a: 'start' }); });
+})();
+
+/* ---------------- 3 CENTRALIZED COMMERCIAL AREA ---------------- */
+(function () {
+  const C = K(svg, 804, 150);
+  C.heading(0, 22, '3', 'CENTRALIZED COMMERCIAL AREA', 350);
+  C.text(34, 52, 'all shops in one designated zone', { size: 13, a: 'start' });
+  const P = C.sub(10, 84);
+  P.rect(0, 0, 340, 170, 1, { 'stroke-dasharray': '7 4' }); P.text(8, 18, 'RESIDENTIAL ZONE · no shops', { size: 12, a: 'start' });
+  const cluster = (x, y) => { [[0, 0], [0, 26], [52, 0], [52, 26]].forEach(([a, b]) => { P.hatch(x + a, y + b, 26, 24); P.rect(x + a, y + b, 26, 24, 1.4); }); P.dots(x + 26, y, 26, 50); };
+  [[22, 40], [140, 40], [258, 40], [80, 106], [200, 106]].forEach(([x, y]) => cluster(x, y));
+  // pedestrian links to the commercial zone
+  [[60, 94], [178, 94], [296, 94], [118, 160], [238, 160]].forEach(([x, y]) => P.path(`M${x} ${y} Q${x} 200 170 222`, 1, { 'stroke-dasharray': '2 5' }));
+  P.arrow(170, 200, 170, 236, 1.3);
+  P.text(244, 214, 'pedestrian links', { size: 12, a: 'start' });
+  P.line(0, 190, 340, 190, .6); P.text(8, 206, 'separation', { size: 11, a: 'start' });
+  P.rect(20, 240, 300, 60, 2); for (let i = 1; i < 8; i++) P.line(20 + i * 37.5, 240, 20 + i * 37.5, 268, 1.2);
+  P.line(20, 268, 320, 268, 1, '4 3'); P.text(170, 292, 'COMMERCIAL ZONE · small shops', { size: 12, bold: 1 });
+
+  // zoom: shop strip plan
+  const S = C.sub(20, 420);
+  S.text(160, 0, 'PLAN · shop row + walkway', { size: 14, bold: 1 });
+  for (let i = 0; i < 5; i++) { const x = i * 64; S.room(x, 20, 64, 64, 2); S.white(x + 8, 81.5, 48, 5); S.line(x + 8, 84, x + 56, 84, 1, '3 2');
+    S.shelf(x + 6, 26, 52, 10, 4, true); S.counter(x + 10, 60, 30, 8); }
+  S.label(32, 31, -2, 4, 'shelves', { a: 'end' });
+  S.label(25, 64, -2, 112, 'counter', { a: 'end' });
+  S.text(160, 140, 'PEDESTRIAN WALKWAY', { size: 12 });
+  S.line(0, 120, 320, 120, .7, '1 4'); S.arrow(40, 160, 120, 160, 1); S.arrow(280, 160, 200, 160, 1);
+  S.top(70, 102, 5); S.top(150, 106, 5); S.top(240, 100, 5); S.top(262, 108, 4);
+  S.label(222, 84, 250, 54, 'shutter', { a: 'start' });
+  S.text(160, 196, 'local retail for daily needs', { size: 12 });
+
+  const N = C.sub(14, 660);
+  ['shops brought together, not spread through houses', 'daily needs reached on foot', 'commercial activity kept away from homes', 'private streets stay quiet']
+    .forEach((s, i) => { N.line(0, i * 26 - 4, 10, i * 26 - 4, 1.2); N.text(18, i * 26, s, { size: 13, a: 'start' }); });
+})();
+
+/* ---------------- 4 WOMEN'S TAILORING CENTRE ---------------- */
+(function () {
+  const C = K(svg, 1184, 150);
+  C.heading(0, 22, '4', "WOMEN'S TAILORING CENTRE", 350);
+  C.text(34, 52, 'skill development + working space for women', { size: 13, a: 'start' });
+  const P = C.sub(14, 84);
+  P.room(0, 0, 330, 300, 2.6);
+  P.line(0, 100, 330, 100, 1, '6 4');           // learning area edge (open)
+  P.line(205, 100, 205, 228, 1, '6 4');
+  P.line(0, 228, 110, 228, 2.2); P.line(110, 228, 110, 300, 2.2); P.door(110, 240, 22, 'v', 1);
+  P.door(190, 300, 34, 'h', -1); P.text(207, 322, 'ENTRANCE', { size: 11 });
+  P.win(40, 0, 60, 'h'); P.win(230, 0, 60, 'h'); P.win(330, 120, 60, 'v'); P.win(0, 120, 60, 'v');
+  // learning area
+  P.line(110, 7, 220, 7, 3); P.text(165, 22, 'board', { size: 10 }); P.table(140, 28, 50, 14); P.chair(165, 49);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) P.chair(48 + c * 33, 70 + r * 16, 8);
+  P.text(30, 30, 'LEARNING\nAREA', { size: 11.5, a: 'start' });
+  // sewing workstations
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) P.sew(18 + c * 62, 118 + r * 52);
+  P.text(100, 222, 'SEWING WORKSTATIONS', { size: 11 });
+  // shared working tables
+  P.table(222, 122, 92, 34); P.table(222, 178, 92, 34);
+  [[234, 116], [258, 116], [282, 116], [306, 116], [234, 162], [258, 162], [282, 162], [306, 162], [234, 218], [258, 218], [282, 218], [306, 218]].forEach(([x, y]) => P.chair(x, y, 7));
+  P.text(268, 244, 'SHARED WORKING\nTABLES', { size: 11 });
+  // storage
+  P.shelf(6, 234, 14, 60, 4); P.shelf(24, 280, 80, 14, 5, true);
+  P.text(62, 256, 'STORAGE', { size: 11.5 }); P.text(62, 270, 'fabric · garments', { size: 9.5 });
+  P.text(165, 334, 'PLAN · dedicated women\'s facility, not a shop', { size: 12 });
+
+  // working vignette (section)
+  const V = C.sub(30, 450);
+  V.ground(0, 300, 92);
+  V.rect(30, 52, 70, 6, 1.2); V.line(36, 58, 36, 92, 1); V.line(94, 58, 94, 92, 1);
+  V.path('M48 52 V38 H82 V46', 1.6); V.circle(52, 46, 3, .9);
+  V.sit(104, 92, 40); V.path('M114 54 L 86 50', 1);
+  V.rect(170, 56, 110, 6, 1.2); V.line(176, 62, 176, 92, 1); V.line(274, 62, 274, 92, 1);
+  V.fig(196, 92, 46, { dress: 1 }); V.fig(254, 92, 46, { dress: 1 });
+  V.path('M200 56 L250 56', .8, { 'stroke-dasharray': '2 2' });
+  V.text(70, 116, 'stitching', { size: 12 }); V.text(225, 116, 'cutting · working together', { size: 12 });
+
+  // process
+  const F = C.sub(6, 610);
+  const st = ['LEARN', 'WORK\nTOGETHER', 'PRODUCE\nGARMENTS', 'EARN\nINCOME'];
+  st.forEach((s, i) => { F.box(i * 88, 0, 70, 46, s, { size: 11.5 }); if (i < 3) F.arrow(i * 88 + 72, 23, i * 88 + 86, 23, 1.1); });
+
+  const N = C.sub(14, 720);
+  ['learn stitching and tailoring', 'women work together in one place', 'practical skills → garments → income', 'separate from shops and houses']
+    .forEach((s, i) => { N.line(0, i * 26 - 4, 10, i * 26 - 4, 1.2); N.text(18, i * 26, s, { size: 13, a: 'start' }); });
+})();
+window.__done = true;
+}
+</script>
+</body></html>

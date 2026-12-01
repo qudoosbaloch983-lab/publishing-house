@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Housing Model 02</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>@page{size:420mm 297mm;margin:0}*{margin:0;padding:0}html,body{background:#fff}.sheet{width:1587px;height:1123px;margin:0 auto;background:#fff;position:relative;overflow:hidden}svg{display:block}</style>
+</head><body>
+<div class="sheet"><svg id="sv" width="1587" height="1123" viewBox="0 0 1587 1123"></svg></div>
+<script src="sk.js"></script>
+<script>
+document.fonts.load('16px "Architects Daughter"').then(draw, draw);
+function draw(){
+sheetDefs();
+const svg = document.getElementById('sv');
+frame(svg, 'INCREMENTAL HOUSING + COMPLETE MODEL', 'How the house grows · how the five components work together', '02');
+const M = K(svg);
+M.line(40, 630, 1547, 630, .8, '2 5');
+
+/* ---------- 5 INCREMENTAL HOUSING ---------- */
+const T = K(svg, 44, 150);
+T.heading(0, 22, '5', 'INCREMENTAL HOUSING', 330);
+T.text(34, 52, 'start with a basic unit · grow over time', { size: 13, a: 'start' });
+
+// drivers
+const Dv = T.sub(0, 100);
+Dv.text(0, 0, 'the house expands according to:', { size: 13, a: 'start', bold: 1 });
+['family growth', 'changing household needs', 'financial capacity', 'need for more space'].forEach((s, i) => {
+  Dv.box(0, 18 + i * 52, 200, 38, s, { size: 13 }); });
+Dv.path('M204 37 Q232 37 232 120 Q232 196 204 193', 1.1);
+Dv.arrow(232, 120, 262, 120, 1.3);
+// legend
+const Lg = T.sub(0, 360);
+Lg.rect(0, 0, 26, 16, 2); Lg.text(34, 13, 'built earlier', { size: 12, a: 'start' });
+Lg.hatch(0, 28, 26, 16, { stroke: 1, sw: 2 }); Lg.text(34, 41, 'new addition', { size: 12, a: 'start' });
+Lg.rect(0, 56, 26, 16, 1, { 'stroke-dasharray': '4 3' }); Lg.text(34, 69, 'future / open plot', { size: 12, a: 'start' });
+
+// one plot plan, drawn at a given stage (local 140 x 300)
+function plan(L, stage) {
+  L.rect(0, 0, 140, 300, 1, { 'stroke-dasharray': '6 4' });
+  const rear = () => { L.room(0, 0, 140, 190); L.line(0, 110, 140, 110, 2.2); L.line(70, 110, 70, 190, 2.2); L.line(95, 110, 95, 190, 2.2); L.line(95, 155, 140, 155, 2.2);
+    L.door(73, 110, 20, 'h', -1); L.gap(70, 132, 18, 'v'); L.door(95, 116, 18, 'v', 1); L.win(54, 0, 34, 'h');
+    L.bed(12, 14, 48, 70); L.counter(4, 116, 14, 68); L.stove(9, 128); L.wc(118, 132); L.stair(99, 159, 38, 28, 6, false); };
+  if (stage === 1) { rear(); L.gap(70, 190, 25, 'h');
+    L.text(100, 60, 'ROOM', { size: 12 }); L.text(42, 178, 'kitchen', { size: 10 }); L.text(118, 150, 'WC', { size: 9 });
+    L.text(70, 240, 'open plot', { size: 12 }); L.text(70, 256, '(future room)', { size: 11 }); L.door(96, 300, 26, 'h', -1); }
+  else { rear(); L.hatch(0, 190, 140, 110); L.room(0, 190, 140, 110); L.gap(70, 190, 25, 'h'); L.door(96, 300, 26, 'h', -1); L.win(22, 300, 34, 'h');
+    L.white(30, 228, 80, 22); L.text(70, 244, '+ LIVING', { size: 13, bold: 1 });
+    L.text(100, 60, 'BED', { size: 12 }); L.text(42, 178, 'kitchen', { size: 10 }); L.text(118, 150, 'WC', { size: 9 }); }
+}
+function upper(L) {
+  L.rect(0, 0, 140, 300, 1, { 'stroke-dasharray': '6 4' });
+  L.hatch(0, 0, 140, 110); L.room(0, 0, 140, 110); L.room(95, 110, 45, 80); L.line(95, 155, 140, 155, 2.2);
+  L.stair(99, 159, 38, 28, 6, false); L.door(100, 110, 22, 'h', -1); L.wc(118, 134);
+  L.white(22, 44, 100, 22); L.text(70, 60, '+ ROOM', { size: 13, bold: 1 });
+  L.rect(0, 190, 140, 110, 1, { 'stroke-dasharray': '6 4' }); L.text(70, 244, 'later room', { size: 12 }); L.text(70, 260, '(as required)', { size: 11 });
+  L.text(46, 150, 'roof terrace', { size: 10 });
+}
+const cols = [300, 690, 1080];
+const titles = [['STAGE 01', 'initial basic housing unit'], ['STAGE 02', 'extra room / living space'], ['STAGE 03', 'further expansion · first floor']];
+titles.forEach((t, i) => { const x = cols[i]; T.text(x + 10, 96, t[0], { size: 17, a: 'start', bold: 1 }); T.text(x + 102, 96, '— ' + t[1], { size: 13, a: 'start' });
+  if (i < 2) T.arrow(x + 300, 250, x + 370, 250, 1.6); });
+plan(T.sub(cols[0] + 20, 118, .8), 1); T.text(cols[0] + 76, 375, 'ground floor', { size: 11 });
+plan(T.sub(cols[1] + 20, 118, .8), 2); T.text(cols[1] + 76, 375, 'ground floor', { size: 11 });
+plan(T.sub(cols[2] + 10, 118, .8), 2); T.text(cols[2] + 66, 375, 'ground floor', { size: 11 });
+upper(T.sub(cols[2] + 140, 118, .8)); T.text(cols[2] + 196, 375, 'first floor', { size: 11 });
+T.text(cols[0] + 76, 395, '1 room + kitchen + WC + stair', { size: 12 });
+T.text(cols[1] + 76, 395, 'front room added on the open plot', { size: 12 });
+T.text(cols[2] + 136, 395, 'rooms added upstairs by the family', { size: 12 });
+
+// massing row
+const iso = (x, st) => { const I = T.sub(x, 0); const ox = 120, oy = 400, k = 9.2;
+  const P = (a, b, c) => [ox + (a - b) * .866 * k, oy + (a + b) * .5 * k - c * k];
+  I.poly([P(0, 0, 0), P(4.5, 0, 0), P(4.5, 10, 0), P(0, 10, 0)], .9, { 'stroke-dasharray': '4 3', fill: 'none' });
+  I.iso(ox, oy, k, 0, 0, 0, 4.5, 6.3, 3);
+  if (st >= 2) I.iso(ox, oy, k, 0, 6.3, 0, 4.5, 3.7, 3, { shade: st === 2 });
+  if (st === 3) { I.iso(ox, oy, k, 0, 0, 3, 4.5, 3.7, 3, { shade: 1 }); I.iso(ox, oy, k, 0, 6.3, 3, 4.5, 3.7, 3, { dash: 1 }); }
+  if (st === 1) I.iso(ox, oy, k, 0, 6.3, 0, 4.5, 3.7, 3, { dash: 1 }); };
+iso(cols[0] + 150, 1); iso(cols[1] + 150, 2); iso(cols[2] + 230, 3);
+T.text(cols[0] + 270, 470, 'massing', { size: 11 }); T.text(cols[1] + 270, 470, 'massing', { size: 11 }); T.text(cols[2] + 350, 470, 'massing', { size: 11 });
+
+/* ---------- 6 COMPLETE HOUSING MODEL ---------- */
+const B = K(svg, 44, 640);
+B.heading(0, 22, '6', 'COMPLETE HOUSING MODEL', 330);
+B.text(34, 52, 'private houses + shared sehan + centralized commercial area + women\'s tailoring centre + incremental housing', { size: 13, a: 'start' });
+const P = B.sub(10, 72, .84);
+// streets
+P.line(0, 180, 860, 180, 1.4); P.line(0, 196, 860, 196, 1.4);
+P.line(290, 0, 290, 180, 1.4); P.line(306, 0, 306, 180, 1.4); P.line(290, 196, 290, 330, 1.4); P.line(306, 196, 306, 330, 1.4);
+P.line(600, 0, 600, 180, 1.4); P.line(616, 0, 616, 180, 1.4); P.line(600, 196, 600, 330, 1.4); P.line(616, 196, 616, 330, 1.4);
+const marks = ['1', '2', '3', '2', '1', '3', '2', '2'];
+let m = 0;
+const cluster = (x, y) => { [[0, 0], [0, 30], [70, 0], [70, 30]].forEach(([a, b], j) => { P.hatch(x + a, y + b, 36, 30); P.rect(x + a, y + b, 36, 30, 1.6);
+    if (j === 1 || j === 2) { const t = marks[m++ % marks.length]; P.white(x + a + 12, y + b + 7, 13, 16); P.text(x + a + 18, y + b + 20, t, { size: 12, bold: 1 }); } });
+  P.dots(x + 36, y, 34, 60); P.rect(x + 36, y, 34, 60, .8, { 'stroke-dasharray': '3 2' }); };
+[[20, 30], [150, 30], [20, 110], [150, 110], [330, 30], [460, 30], [330, 110], [460, 110], [20, 220], [150, 220], [330, 220], [460, 220]].forEach(([x, y]) => cluster(x, y));
+P.white(30, 4, 250, 18); P.text(30, 18, 'RESIDENTIAL · private houses around shared sehans', { size: 12, a: 'start' });
+// commercial zone
+P.rect(640, 20, 210, 140, 2); for (let i = 0; i < 6; i++) { P.rect(650 + i * 32, 30, 32, 40, 1.4); P.rect(650 + i * 32, 110, 32, 40, 1.4); }
+P.text(745, 96, 'COMMERCIAL ZONE', { size: 12, bold: 1 });
+// tailoring centre
+P.rect(660, 230, 170, 90, 2.4); P.sew(675, 248); P.sew(715, 248); P.table(762, 248, 50, 22); P.sew(675, 284); P.sew(715, 284);
+P.text(745, 346, "WOMEN'S TAILORING CENTRE", { size: 12, bold: 1 });
+// pedestrian routes
+P.path('M104 188 H560 Q600 188 620 150 L636 120', 1.1, { 'stroke-dasharray': '1 5', 'marker-end': 'url(#ar)' });
+P.path('M400 188 Q560 210 620 260 L656 270', 1.1, { 'stroke-dasharray': '1 5', 'marker-end': 'url(#ar)' });
+P.fig(470, 186, 18); P.fig(482, 186, 14, { dress: 1 });
+P.text(440, 214, 'pedestrian routes', { size: 12 });
+P.text(0, 366, 'schematic · positions follow the proposed masterplan', { size: 11, a: 'start' });
+P.text(500, 366, '1 · 2 · 3 = expansion stage, different for each family', { size: 11, a: 'start' });
+
+// how it works together
+const H = B.sub(930, 74);
+H.text(0, 0, 'HOW IT WORKS TOGETHER', { size: 16, a: 'start', bold: 1 });
+const rows = [
+  ['PRIVATE HOUSES', 'privacy + security for every family'],
+  ['SHARED SEHAN', 'neighbours meet, children play safely'],
+  ['CENTRALIZED COMMERCIAL AREA', 'daily needs nearby, homes stay residential'],
+  ["WOMEN'S TAILORING CENTRE", 'skills and income for women'],
+  ['INCREMENTAL HOUSING', 'low starting cost, grows with family + savings']];
+rows.forEach((r, i) => { const y = 22 + i * 46;
+  H.rect(0, y, 36, 36, 1.2);
+  if (i === 0) { H.path(`M6 ${y + 30} V${y + 16} L18 ${y + 7} L30 ${y + 16} V${y + 30} Z`, 1.1); H.rect(15, y + 20, 6, 10, .8); }
+  if (i === 1) { H.tree(18, y + 18, 9); }
+  if (i === 2) { H.rect(5, y + 12, 26, 18, 1); H.line(5, y + 18, 31, y + 18, .8); H.line(18, y + 12, 18, y + 30, .6); }
+  if (i === 3) { H.path(`M9 ${y + 27} V${y + 11} H27 V${y + 19}`, 1.3); H.line(5, y + 29, 31, y + 29, 1.1); }
+  if (i === 4) { H.rect(6, y + 20, 14, 10, 1); H.rect(20, y + 20, 10, 10, 1); H.rect(6, y + 9, 14, 11, .9, { 'stroke-dasharray': '2 2' }); }
+  H.text(48, y + 15, r[0], { size: 13, a: 'start', bold: 1 }); H.text(48, y + 32, r[1], { size: 12.5, a: 'start' });
+  H.text(-14, y + 24, i ? '+' : '', { size: 15 }); });
+H.line(0, 260, 560, 260, 1.2); H.line(0, 264, 560, 264, .5);
+H.text(0, 288, '= AN AFFORDABLE, SOCIALLY SUPPORTIVE COMMUNITY', { size: 15, a: 'start', bold: 1 });
+H.text(0, 310, 'families start small, live privately, share outdoor life, shop nearby and earn locally.', { size: 12.5, a: 'start' });
+window.__done = true;
+}
+</script>
+</body></html>

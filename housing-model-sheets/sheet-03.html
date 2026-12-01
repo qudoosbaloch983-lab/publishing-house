@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Housing Model 03</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>@page{size:420mm 297mm;margin:0}*{margin:0;padding:0}html,body{background:#fff}.sheet{width:1587px;height:1123px;margin:0 auto;background:#fff;position:relative;overflow:hidden}svg{display:block}</style>
+</head><body>
+<div class="sheet"><svg id="sv" width="1587" height="1123" viewBox="0 0 1587 1123"></svg></div>
+<script src="sk.js"></script>
+<script>
+document.fonts.load('16px "Architects Daughter"').then(draw, draw);
+function draw(){
+sheetDefs();
+const svg = document.getElementById('sv');
+frame(svg, 'METHODS OF DELIVERY', 'Funding · stakeholders · decision-making · sequence of delivery · basic components', '03');
+const M = K(svg);
+M.line(566, 140, 566, 560, .8, '2 5'); M.line(1090, 140, 1090, 560, .8, '2 5');
+M.line(40, 578, 1547, 578, .8, '2 5'); M.line(40, 820, 1547, 820, .8, '2 5');
+
+/* ---------- A FUNDING ---------- */
+(function () {
+  const A = K(svg, 44, 150);
+  A.heading(0, 22, 'A', 'FUNDING ARRANGEMENT', 330);
+  A.text(34, 52, 'who could fund what · proposed roles, no shares assumed', { size: 13, a: 'start' });
+  const G = A.sub(0, 78), cw = 96, rh = 58, c0 = 128;
+  const cols = ['LAND', 'INFRA-\nSTRUCTURE', 'BASIC\nHOUSE', 'FUTURE\nEXPANSION'];
+  const rows = ['GOVERNMENT', 'FINANCIAL\nINSTITUTIONS', 'DEVELOPER', 'RESIDENTS'];
+  const cells = [
+    ['public land', 'trunk roads,\nwater, sewer,\npower', 'support /\nsubsidy\nscheme', '—'],
+    ['—', '—', 'long-term\nhousing\nloans', 'small loans\nfor added\nrooms'],
+    ['—', 'internal\nstreets +\nservices', 'builds basic\nunits; cost\nrecovered', '—'],
+    ['—', '—', 'down payment\n+ monthly\ninstalments', 'own savings\n+ self-build']];
+  // icons in header
+  const hx = i => c0 + i * cw + cw / 2;
+  G.rect(0, 0, c0 + 4 * cw, 56 + 4 * rh, 1.6);
+  G.line(0, 56, c0 + 4 * cw, 56, 1.4); for (let r = 1; r < 4; r++) G.line(0, 56 + r * rh, c0 + 4 * cw, 56 + r * rh, .8);
+  G.line(c0, 0, c0, 56 + 4 * rh, 1.4); for (let c = 1; c < 4; c++) G.line(c0 + c * cw, 0, c0 + c * cw, 56 + 4 * rh, .8);
+  cols.forEach((s, i) => G.text(hx(i), 24, s, { size: 12, bold: 1 }));
+  rows.forEach((s, r) => G.text(10, 56 + r * rh + (s.includes('\n') ? 28 : 37), s, { size: 12, a: 'start', bold: 1 }));
+  cells.forEach((row, r) => row.forEach((s, c) => { const n = s.split('\n').length; G.text(hx(c), 56 + r * rh + rh / 2 + 4 - (n - 1) * 7, s, { size: 11.5 }); }));
+  const F = A.sub(0, 380);
+  F.box(0, 0, 120, 40, 'basic house\nbuilt', { size: 12 }); F.arrow(122, 20, 160, 20, 1.2);
+  F.box(162, 0, 150, 40, 'repaid through\ninstalments', { size: 12 }); F.arrow(314, 20, 352, 20, 1.2);
+  F.box(354, 0, 150, 40, 'expansion from\nsavings + loans', { size: 12 });
+})();
+
+/* ---------- B STAKEHOLDERS ---------- */
+(function () {
+  const B = K(svg, 590, 150);
+  B.heading(0, 22, 'B', 'ROLE OF KEY STAKEHOLDERS', 330);
+  const cx = 240, cy = 236;
+  const nodes = [
+    ['GOVERNMENT', 'land, approvals,\ntrunk infrastructure'],
+    ['ARCHITECTS', 'user study, house +\ncluster design, expansion guide'],
+    ['DEVELOPERS', 'project delivery, basic\nunits + internal services'],
+    ['FINANCIAL INST.', 'housing loans +\nexpansion loans'],
+    ['CONTRACTORS', 'build to drawings\nand standards'],
+    ['RESIDENTS', 'pay, occupy, expand,\ncare for the sehan'],
+    ['COMMUNITY ORG.', 'run shared spaces,\ncentre + upkeep']];
+  nodes.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7, x = cx + Math.cos(a) * 178, y = cy + Math.sin(a) * 150;
+    B.line(cx + Math.cos(a) * 58, cy + Math.sin(a) * 58, x - Math.cos(a) * 30, y - Math.sin(a) * 26, 1);
+    B.rect(x - 78, y - 26, 156, 54, 1.3, { fill: '#fff' });
+    B.text(x, y - 8, n[0], { size: 12.5, bold: 1 }); B.text(x, y + 8, n[1], { size: 10.5 }); });
+  B.circle(cx, cy, 56, 1.6, { fill: '#fff' }); B.circle(cx, cy, 51, .7);
+  B.text(cx, cy - 4, 'HOUSING', { size: 14, bold: 1 }); B.text(cx, cy + 13, 'COMMUNITY', { size: 14, bold: 1 });
+})();
+
+/* ---------- C DECISION-MAKING ---------- */
+(function () {
+  const C = K(svg, 1106, 150);
+  C.heading(0, 22, 'C', 'DECISION-MAKING', 430);
+  C.text(34, 52, 'user needs → design decisions', { size: 13, a: 'start' });
+  const rows = [
+    ['HOUSEHOLD SIZE', 'number + size of rooms'],
+    ['FAMILY STRUCTURE', 'when + how the house expands'],
+    ['PRIVACY NEEDS', 'own house + own entry;\nsehan shared by selected houses'],
+    ['INCOME ACTIVITIES', "women's tailoring centre +\ncentralized shops"],
+    ['AFFORDABILITY', 'basic unit first, expand later']];
+  rows.forEach((r, i) => { const y = 78 + i * 62;
+    C.box(0, y, 150, 44, r[0], { size: 12 }); C.arrow(152, y + 22, 184, y + 22, 1.2);
+    C.box(186, y, 248, 44, r[1], { size: 12, sw: 1.1 }); });
+  C.text(0, 398, 'from the user study: 5 to 13 people under one roof;', { size: 11.5, a: 'start' });
+  C.text(0, 414, 'stitching done at home; rent and monthly budget pressure.', { size: 11.5, a: 'start' });
+})();
+
+/* ---------- D SEQUENCE OF DELIVERY ---------- */
+(function () {
+  const D = K(svg, 44, 590);
+  D.heading(0, 22, 'D', 'SEQUENCE OF DELIVERY', 330);
+  const steps = [
+    ['LAND', 'government'], ['INFRASTRUCTURE', 'government + developer'], ['PLOT ALLOCATION', 'authority / developer'],
+    ['BASIC HOUSE', 'developer + contractor'], ['OCCUPANCY', 'residents'], ['INCREMENTAL\nEXPANSION', 'residents + loans'], ['COMMUNITY\nMANAGEMENT', 'community org. + residents']];
+  const w = 186, gap = 32;
+  steps.forEach((s, i) => { const x = i * (w + gap), I = D.sub(x, 44);
+    I.rect(0, 0, w, 168, 1.3); I.numc(16, 16, String(i + 1), 11);
+    const cx = w / 2, by = 92; // icon baseline
+    if (i === 0) { I.poly([[30, by], [150, by], [168, by - 30], [50, by - 30]], 1.2, { fill: 'url(#h)' }); I.line(70, by - 30, 50, by, .7, '3 3'); I.line(110, by - 30, 90, by, .7, '3 3'); }
+    if (i === 1) { I.poly([[30, by], [150, by], [168, by - 30], [50, by - 30]], 1); I.line(40, by - 14, 158, by - 14, 1.6); I.line(42, by - 9, 160, by - 9, 1.6); I.line(44, by - 3, 156, by - 3, .8, '5 3'); I.circle(100, by - 24, 3, .9); I.circle(130, by - 24, 3, .9); }
+    if (i === 2) { I.poly([[30, by], [150, by], [168, by - 30], [50, by - 30]], 1); for (let k = 1; k < 4; k++) I.line(50 + k * 30, by - 30, 30 + k * 30, by, 1); ['1', '2', '3', '4'].forEach((t, k) => I.text(55 + k * 30, by - 10, t, { size: 11 })); }
+    if (i === 3) { I.iso(78, 52, 7, 0, 0, 0, 4, 6, 3.4); I.line(40, by, 150, by, 1.2); I.line(140, by, 140, 26, 1); I.line(140, 26, 112, 26, 1); I.line(112, 26, 112, 40, .7); }
+    if (i === 4) { I.iso(64, 52, 7, 0, 0, 0, 4, 6, 3.4); I.line(30, by, 160, by, 1.2); I.fig(128, by, 30); I.fig(142, by, 26, { dress: 1 }); I.fig(154, by, 16); }
+    if (i === 5) { I.iso(78, 56, 7, 0, 0, 0, 4, 6, 3.4); I.iso(78, 56, 7, 0, 0, 3.4, 4, 3, 3.4, { dash: 1 }); I.arrow(150, 70, 150, 36, 1.2); I.line(40, by, 160, by, 1.2); }
+    if (i === 6) { I.circle(cx, by - 22, 22, 1, { 'stroke-dasharray': '3 3' }); I.tree(cx, by - 22, 8);
+      [[-34, 0], [34, 0], [0, -34], [0, 30]].forEach(([dx, dy]) => I.top(cx + dx, by - 22 + dy, 5)); }
+    I.text(cx, 128, s[0], { size: 13, bold: 1 }); I.text(cx, 158, 'lead: ' + s[1], { size: 11 });
+    if (i < 6) D.arrow(x + w + 4, 128, x + w + gap - 4, 128, 1.4); });
+})();
+
+/* ---------- E SEQUENCE OF BASIC COMPONENTS ---------- */
+(function () {
+  const E = K(svg, 44, 832);
+  E.heading(0, 22, 'E', 'SEQUENCE OF BASIC COMPONENTS', 330);
+  // exploded layers
+  const X = E.sub(30, 40), pl = (y) => [[0, y + 28], [230, y + 28], [270, y], [40, y]];
+  const ys = [150, 108, 66, 24];
+  X.poly(pl(ys[0]), 1.2, { fill: 'url(#h)' }); X.line(100, ys[0], 80, ys[0] + 28, .7, '3 3'); X.line(170, ys[0], 150, ys[0] + 28, .7, '3 3');
+  X.poly(pl(ys[1]), 1.1, { fill: '#fff' }); X.line(20, ys[1] + 16, 250, ys[1] + 16, 1.5); X.line(24, ys[1] + 20, 248, ys[1] + 20, 1.5); X.line(30, ys[1] + 9, 254, ys[1] + 9, .8, '5 3');
+  X.poly(pl(ys[2]), 1.1, { fill: '#fff' }); [[60, 0], [96, 0], [150, 0], [190, 0]].forEach(([x]) => X.rect(x, ys[2] + 4, 24, 18, 1.2, { fill: '#fff' })); X.dots(120, ys[2] + 4, 26, 18);
+  X.poly(pl(ys[3]), 1.1, { fill: '#fff' }); [70, 90, 130, 150, 190].forEach((x, k) => X.fig(x, ys[3] + 22, k % 2 ? 16 : 20, { dress: k % 2 }));
+  ['LAND', 'INFRASTRUCTURE', 'BUILT FORM', 'PEOPLE'].forEach((s, i) => { const y = ys[i]; X.text(284, y + 18, s, { size: 12.5, a: 'start', bold: 1 }); });
+  [40, 270].forEach(x => X.line(x, 24, x, 150, .7, '2 4'));
+  // chain
+  const Ch = E.sub(470, 48);
+  const items = [['LAND', 'gives the plots'], ['INFRASTRUCTURE', 'makes plots usable:\nroads, water, sewer, power'], ['BUILT FORM', 'houses, sehan, shops,\ntailoring centre'], ['PEOPLE', 'occupy, expand\nand manage'], ['HOUSING\nCOMMUNITY', 'affordable +\nsocially supportive']];
+  items.forEach((t, i) => { const x = i * 208; Ch.box(x, 0, 170, 52, t[0], { size: 13.5, sw: i === 4 ? 2.4 : 1.3 }); Ch.text(x + 85, 78, t[1], { size: 12 }); if (i < 4) Ch.arrow(x + 174, 26, x + 204, 26, 1.4); });
+  Ch.text(500, 160, 'each layer depends on the one below it · people complete the community', { size: 13 });
+})();
+window.__done = true;
+}
+</script>
+</body></html>
