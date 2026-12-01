@@ -109,20 +109,29 @@ function lead(svg, A, pt, dx, dy, txt, c = '#2A2927') { const [a, b] = A.P(...pt
   svgArrow(svg, 112, 270, 168, 270); svgArrow(svg, 260, 270, 316, 270);
 })();
 
-// 02 LIVE-WORK — three units on a street
+// 02 LIVE-WORK — cutaway of one house: the work room is a room of the home, off the sehan
 (function () {
-  const svg = document.getElementById('s2'), A = Scene(), fl = [2, 3, 2], R = D - 3.4;
-  for (let i = 0; i < 3; i++) { const x = i * W;
-    A.box(x, 0, 0, W, R, F, 'solid');
-    A.box(x, R, 0, W, 3.4, F, 'terra', { shutter: 5 });
-    for (let f = 1; f < fl[i]; f++) { A.box(x, 0, f * F, W, R, F, 'solid', { side: i === 2 }); A.box(x, R, f * F, W, 3.4, F, 'solid', { win: 1, side: i === 2 }); }
-  }
-  A.ground([[-.6, D + .6], [3 * W + .6, D + .6], [3 * W + .6, D + 4], [-.6, D + 4]], 'none', '#8E887F', -1e4, '4 3');
-  A.draw(svg, { x: 10, y: 20, w: 420, h: 236 });
-  lead(svg, A, [W * .5, D, F * .4], -20, 40, 'SHOP', '#A9583A');
-  lead(svg, A, [W * 1.5, D, F * .4], -12, 56, 'TAILORING', '#A9583A');
-  lead(svg, A, [W * 2.5, D, F * .4], -4, 72, 'REPAIR', '#A9583A');
-  lead(svg, A, [3 * W, 3, F * 1.5], 22, -24, 'HOME ABOVE');
+  const svg = document.getElementById('s2'), A = Scene(), X = 6, Y = 10, H = 2.6, h = .8, t = .22;
+  const fl = (x0, y0, x1, y1, fill, stroke = '#8E887F') => A.ground([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], fill, stroke, -5e3);
+  fl(0, 0, X, Y, '#FBF8F2', '#2A2927');
+  fl(0, 7, 3.4, Y, '#E7C2AE', '#A9583A');          // work room
+  fl(0, 4, X, 7, 'url(#ht)', '#C98A6E');           // sehan
+  const wx = (x0, x1, y, ht) => A.box(x0, y - t / 2, 0, x1 - x0, t, ht, 'solid');
+  const wy = (y0, y1, x, ht) => A.box(x - t / 2, y0, 0, t, y1 - y0, ht, 'solid');
+  wx(0, X, 0, H); wy(0, Y, 0, H);                  // back + left walls (full height)
+  wx(0, 1.2, 4, H); wx(2.2, 3.4, 4, H); wx(3.4, 4.4, 4, H); wx(5.3, X, 4, H); wy(0, 4, 3.4, H);   // rear rooms
+  wx(0, .9, 7, h); wx(2.1, 3.4, 7, h); wx(3.4, 4.2, 7, h); wx(5.2, X, 7, h); wy(7, Y, 3.4, h);     // front rooms (cut low)
+  wy(0, Y, X, h); wx(0, 3.4, Y, h); wx(3.4, 4.2, Y, h); wx(5.2, X, Y, h);                          // right + front (cut low)
+  A.box(.5, 8.6, 0, 1.2, .6, .75, 'terra'); A.person(1.1, 8.1, '#A9583A');                          // sewing table + worker
+  A.box(.3, .3, 0, 1.6, 2.2, .45, 'solid'); A.box(4.4, .25, 0, 1.4, .6, .9, 'solid');              // bed, kitchen counter
+  A.person(3.2, 5.6); A.tree(4.9, 5.4, .55);
+  A.draw(svg, { x: 40, y: 18, w: 360, h: 246 });
+  lead(svg, A, [2.4, 9.4, 0], -40, 34, 'WORK ROOM · off the sehan', '#A9583A');
+  lead(svg, A, [5.2, 5.6, 0], 30, 10, 'SEHAN');
+  lead(svg, A, [1.6, 1.6, .45], -26, -30, 'BEDROOM');
+  lead(svg, A, [5, .6, .9], 18, -30, 'KITCHEN');
+  lead(svg, A, [4.7, 8.6, 0], 34, 34, 'LIVING + ENTRY');
+  svgText(svg, 220, 286, 'tailoring · repair · small business — inside the house', { size: 8.4, c: '#5F5B55', w: 400 });
 })();
 
 // 03 FLEXIBLE — one frame, three family types
@@ -133,7 +142,6 @@ function lead(svg, A, pt, dx, dy, txt, c = '#2A2927') { const [a, b] = A.P(...pt
     A.ground([[0, 0], [W, 0], [W, D], [0, D]]);
     for (let f = 0; f < 3; f++) { A.box(0, 0, f * F, W, 3.4, F, 'ghost', { order: -100 }); A.box(0, 6.4, f * F, W, 3.6, F, 'ghost', { order: -99 }); }
     c.forEach((p, lv) => { if (p[0]) A.box(0, 0, lv * F, W, 3.4, F, p[0], { side: 1 }); if (p[1]) A.box(0, 6.4, lv * F, W, 3.6, F, p[1], lv ? { win: 1 } : { win: 1, door: 1 }); });
-    if (ci === 2) for (let i = 0; i < 6; i++) A.box(W, 9.4 - i * .62, 0, 1.1, .62, i + 1, 'dark', { order: 50 - i });
     return A; });
   const rects = [0, 1, 2].map(i => ({ x: i * 148, y: 10, w: 136, h: 236 }));
   const k = Math.min(...sc.map((s, i) => s.fitK(rects[i]))); sc.forEach((s, i) => s.draw(svg, rects[i], k));
@@ -146,7 +154,7 @@ function lead(svg, A, pt, dx, dy, txt, c = '#2A2927') { const [a, b] = A.P(...pt
   A.ground([[-1, c0], [5 * w + 1, c0], [5 * w + 1, c1], [-1, c1]], '#F2DFD3', '#C98A6E', -9e3);
   const h = [2, 3, 2, 2, 3];
   for (let i = 0; i < 5; i++) { const x = i * w;
-    A.box(x, 0, 0, w, R, f, 'solid'); A.box(x, R, 0, w, fr, f, i % 2 ? 'terra' : 'solid', i % 2 ? { shutter: 4 } : { win: 1, door: 1 });
+    A.box(x, 0, 0, w, R, f, 'solid'); A.box(x, R, 0, w, fr, f, 'solid', { win: 1, door: 1 });
     for (let k = 1; k < h[i]; k++) { A.box(x, 0, k * f, w, R, f, 'solid', { side: i === 4 }); A.box(x, R, k * f, w, fr, f, 'solid', { win: 1, side: i === 4 }); } }
   for (let j = 0; j < 2; j++) { A.box(-7, c0 + j * w * 1.1, 0, 6, w * 1.1, f, 'solid', { side: 1 }); A.box(-7, c0 + j * w * 1.1, f, 6, w * 1.1, f, 'solid', { side: 1 }); }
   A.box(-7, c0 + 2.2 * w, 0, 6, 2.6, f, 'terra', { side: 1 });
