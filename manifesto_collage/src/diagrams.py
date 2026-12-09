@@ -14,38 +14,44 @@ def defs():
 # ====================================================================== header / title
 def header():
     s = ""
-    s += note(64, 52, "DESIGN STUDIO  ·  LOW-INCOME HOUSING  ·  KHOKAR TOWN, LAHORE", 11, 0, INK, "Archivo", 500)
-    s += note(W - 64, 52, "CONCEPT MANIFESTO  —  SHEET 01 / A3", 11, 0, INK, "Archivo", 500, anchor="end")
-    s += line(64, 64, W - 64, 64, .6, INK, .7, over=0, wob=.4)
-    # registration crosses
-    for (x, y) in ((30, 30), (W - 30, 30), (30, H - 30), (W - 30, H - 30)):
-        s += line(x - 8, y, x + 8, y, .5, INK, .6, over=0) + line(x, y - 8, x, y + 8, .5, INK, .6, over=0)
+    s += note(66, 50, "design studio — low-income housing — khokar town, lahore", 12, -.3, INK, "Courier", 400)
+    s += note(W - 70, 52, "concept manifesto / sheet 01", 12, .4, INK, "Courier", 400, anchor="end")
+    s += line(64, 63, 560, 61, .6, INK, .6, over=4, wob=2)
+    s += line(1080, 64, W - 66, 66, .6, INK, .6, over=4, wob=2)
+    # pin holes / tape at corners instead of print marks
+    s += tape(70, 24, 80, 20, -6) + tape(W - 76, 28, 76, 20, 7)
     return s
+
+
+def strip(x, y, w, h, rot, inner, paper="#f8f6ef"):
+    return (f'<g transform="translate({f(x)},{f(y)}) rotate({rot})">'
+            f'<rect x="0" y="0" width="{w}" height="{h}" fill="{paper}" filter="url(#torn)"/>{inner}</g>')
 
 
 def title():
     s = ""
-    s += (f'<text x="58" y="208" font-family="Archivo" font-weight="700" font-size="154" letter-spacing="-3" '
-          f'fill="{INK}">INTERCONNECTED</text>')
-    s += (f'<text x="66" y="306" font-family="Cormorant" font-style="italic" font-weight="500" font-size="92" '
-          f'fill="{TERRA}">yet</text>')
-    s += (f'<text x="196" y="318" font-family="Archivo" font-weight="700" font-size="154" letter-spacing="-3" '
-          f'fill="none" stroke="{INK}" stroke-width="1.6">PRIVATE</text>')
-    # hand underline + construction line through title
-    s += line(196, 332, 742, 330, 1.2, TERRA, .85, over=6, wob=2)
-    s += line(40, 226, 1200, 226, .4, INK, .35, over=0)
-    s += line(58, 80, 58, 360, .4, INK, .3, over=0)
-    # manifesto paragraph
-    para = ("Creating an interconnected living environment",
-            "where homes, people and shared spaces come",
-            "together, while preserving the privacy and",
-            "individuality of every household.")
-    x0, y0 = 1004, 252
-    s += f'<text x="{x0}" y="{y0 - 22}" font-family="Typewriter" font-size="11" fill="{TERRA_D}" letter-spacing="1.5">MANIFESTO —</text>'
+    t1 = (f'<text x="16" y="124" font-family="Archivo" font-weight="700" font-size="150" letter-spacing="-3" '
+          f'fill="#1e1d1b" filter="url(#grain)">INTERCONNECTED</text>')
+    s += strip(50, 82, 1150, 146, -0.7, t1)
+    t2 = (f'<text x="14" y="112" font-family="Archivo" font-weight="700" font-size="150" letter-spacing="-3" '
+          f'fill="#1e1d1b" filter="url(#grain)">PRIVATE</text>')
+    s += strip(214, 226, 590, 132, 1.3, t2)
+    s += tape(232, 236, 64, 20, -24) + tape(790, 262, 60, 20, 30) + tape(1182, 98, 64, 20, 18)
+    s += note(70, 330, "yet", 116, -7, TERRA, "Nanum", 400)
+    s += line(232, 372, 780, 384, 4.5, TERRA, .55, over=8, wob=4)
+    s += line(250, 378, 700, 388, 2.2, TERRA, .45, over=8, wob=5)
+    # manifesto typed on a scrap
+    para = ("Creating an interconnected living",
+            "environment where homes, people and",
+            "shared spaces come together, while",
+            "preserving the privacy and individuality",
+            "of every household.")
+    inner = f'<text x="22" y="34" font-family="Courier" font-weight="700" font-size="13" fill="{TERRA_D}" letter-spacing="2">MANIFESTO —</text>'
     for i, ln in enumerate(para):
-        s += (f'<text x="{x0}" y="{y0 + i * 24}" font-family="Cormorant" font-style="italic" font-weight="500" '
-              f'font-size="20.5" fill="{INK}">{"“" if i == 0 else ""}{ln}{"”" if i == 3 else ""}</text>')
-    s += line(x0 - 14, y0 - 30, x0 - 14, y0 + 82, .8, TERRA, .8, over=2)
+        inner += (f'<text x="22" y="{62 + i * 21}" font-family="Courier" font-size="15.5" fill="#262422" '
+                  f'filter="url(#grain)">{"“" if i == 0 else ""}{ln}{"”" if i == 4 else ""}</text>')
+    s += strip(986, 242, 418, 176, -1.6, inner, paper="#f4f0e6")
+    s += tape(1196, 246, 74, 20, 3)
     return s
 
 
@@ -73,7 +79,7 @@ def partial_elevation(x, y):
     cid = uid("el")
     holes = []
     s += f'<clipPath id="{cid}"><rect x="{x}" y="{y + 14}" width="{w}" height="{h - 14}"/></clipPath>'
-    s += (f'<image href="brick_color.jpg" x="{x - 20}" y="{y - 10}" width="{w + 60}" height="{h + 30}" '
+    s += (f'<image href="photo_brick_col.jpg" x="{x - 20}" y="{y - 10}" width="{w + 60}" height="{h + 30}" '
           f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})" opacity=".82" style="mix-blend-mode:multiply"/>')
     # fade upper floor into line drawing (unfinished look)
     s += f'<rect x="{x - 2}" y="{y}" width="{w + 4}" height="{m * 3.3}" fill="{PAPER}" opacity=".78" filter="url(#tornflat)"/>'
@@ -110,7 +116,7 @@ def partial_elevation(x, y):
     for xx in (x, x + w):
         s += line(xx - 3, G + 17, xx + 3, G + 11, .7, INK, .8, over=0)
     s += note(x + w / 2, G + 30, "6.5 m plot", 11, 0, anchor="middle")
-    s += note(x, G + 50, "PARTIAL ELEVATION — courtyard face", 10, 0, INK, "Archivo", 500)
+    s += note(x, G + 52, "PARTIAL ELEVATION", 15, -.6, INK, "Architect", 400)
     s += note(x, G + 66, "brick, jaali, thara: a soft threshold", 12, -.5)
     s += line(x - 18, G, x + w + 26, G, 1.3, INK, .9, over=4)
     return s
@@ -149,7 +155,7 @@ def unit_exploded(x, y):
         s += leader(lx + 4, ly, lx + 30, ly - 6)
         s += note(lx + 34, ly - 4, f"{n} — {t}", 12.5, -1)
         s += note(lx + 34, ly + 10, t2, 11, -1, "#6a6660")
-    s += note(x - 70, y + 146, "ONE DWELLING, THREE LIVES", 10.5, 0, INK, "Archivo", 700)
+    s += note(x - 70, y + 146, "ONE DWELLING, THREE LIVES", 15, -.8, INK, "Architect", 400)
     s += note(x - 70, y + 162, "exploded axonometric · 4.5 x 6.5 m plot", 11.5, 0)
     return s
 
@@ -159,8 +165,9 @@ def privacy_diagram(x0, y0):
     s = ""
     G = y0 + 228
     m = 22   # px per metre
-    s += note(x0, y0, "SPATIAL HIERARCHY", 12, 0, INK, "Archivo", 700)
-    s += note(x0 + 140, y0, "— four thresholds between the home and the city  (section, not to scale)", 13, 0)
+    s += note(x0, y0 + 2, "SPATIAL HIERARCHY", 19, -.5, INK, "Architect", 400)
+    s += note(x0 + 214, y0 + 2, "— four thresholds between the home and the city (section, nts)", 15, -.3, GRAPH, "Kalam", 300)
+    s += line(x0, y0 + 12, x0 + 200, y0 + 11, 1.0, TERRA, .7, over=4, wob=2)
     zones = [(x0, x0 + 262), (x0 + 262, x0 + 524), (x0 + 524, x0 + 786), (x0 + 786, x0 + 1048)]
     # ground + datum
     s += line(x0 - 20, G, zones[-1][1] + 20, G, 1.4, INK, .9, over=6)
@@ -244,7 +251,7 @@ def privacy_diagram(x0, y0):
     bx0, bx1 = z[0] + 120, z[1] + 6
     q = [(bx0, G), (bx1, G), (bx1, G - 9.3 * m - 14), (bx0, G - 9.3 * m - 14)]
     s += fill(q, PAPER, 1)
-    s += f'<image href="brick_color.jpg" x="{bx0}" y="{G - 9.3 * m - 14}" width="{bx1 - bx0}" height="{9.3 * m + 14 - 3.1 * m}" preserveAspectRatio="xMidYMid slice" opacity=".75" style="mix-blend-mode:multiply"/>'
+    s += f'<image href="photo_brick_copy.jpg" x="{bx0}" y="{G - 9.3 * m - 14}" width="{bx1 - bx0}" height="{9.3 * m + 14 - 3.1 * m}" preserveAspectRatio="xMidYMid slice" opacity=".75" style="mix-blend-mode:multiply"/>'
     s += poly(q, w=1)
     s += fill([(bx0 + 10, G), (bx1 - 6, G), (bx1 - 6, G - 58), (bx0 + 10, G - 58)], "#2a2725", .88)
     for k in range(6):
@@ -288,11 +295,10 @@ def privacy_diagram(x0, y0):
             for k in range(26):
                 s += f'<circle cx="{f(R.uniform(a + 4, b - 4))}" cy="{f(R.uniform(ty + 2, ty + 10))}" r=".9" fill="{INK}" opacity=".6"/>'
         s += poly(q, w=.6, op=.7, over=1.5)
-        s += (f'<text x="{a + 4}" y="{ty + 44}" font-family="Oswald" font-weight="500" font-size="21" '
-              f'letter-spacing="2" fill="{INK if i != 1 else TERRA_D}">{labs[i]}</text>')
+        s += note(a + 4, ty + 46, labs[i], 25, j(1.2), INK if i != 1 else TERRA_D, "Architect", 400)
         if i < 3:
             s += arrow(b - 40, ty + 37, b - 8, ty + 37, 1.1, TERRA, .95, 7)
-        s += note(a + 4, ty + 64, subs[i], 12.5, 0)
+        s += note(a + 4, ty + 68, subs[i], 14.5, None, INK, "Kalam", 300)
     return s
 
 
@@ -301,7 +307,7 @@ def threshold_plan(x, y):
     s = ""
     u = 6.2   # px per m
     # outer public band (bazaar)
-    s += note(x, y, "THRESHOLD PLAN", 12, 0, INK, "Archivo", 700)
+    s += note(x, y + 2, "THRESHOLD PLAN", 18, -.8, INK, "Architect", 400)
     ox, oy = x + 18, y + 26
     span = 26.5 * u
     # semi-public lanes (dashed boundary)
@@ -354,12 +360,11 @@ def threshold_plan(x, y):
 # ====================================================================== keywords
 def kw_frame(i, x, y, w, title, cap):
     s = ""
-    s += f'<text x="{x}" y="{y + 4}" font-family="Cormorant" font-style="italic" font-weight="500" font-size="34" fill="{TERRA}">0{i}</text>'
+    s += note(x - 2, y + 10, f"0{i}", 46, -4, TERRA, "Nanum", 400)
     for k, ln in enumerate(title.split("\n")):
-        s += (f'<text x="{x + 40}" y="{y - 10 + k * 15}" font-family="Archivo" font-weight="700" font-size="12.5" '
-              f'letter-spacing="1.3" fill="{INK}">{ln.upper()}</text>')
-    s += line(x + 40, y + 12, x + w - 8, y + 12, .5, INK, .5, over=0)
-    s += note(x, y + 226, cap, 12.5, 0)
+        s += note(x + 44, y - 8 + k * 17, ln.upper(), 15, j(1), INK, "Architect", 400)
+    s += line(x + 44, y + 16, x + w - 14, y + 15, .7, INK, .6, over=3, wob=2)
+    s += note(x + 2, y + 214, cap, 13.5, j(1.5), INK, "Kalam", 400)
     return s
 
 
@@ -519,10 +524,10 @@ def kw7(x, y):  # incremental growth
 
 def keywords(x0, y0):
     s = ""
-    s += note(x0, y0, "SEVEN SPATIAL IDEAS", 12, 0, INK, "Archivo", 700)
-    s += note(x0 + 150, y0, "— small studies, pencil + collage", 13, 0)
-    s += line(x0, y0 + 12, W - 64, y0 + 12, .5, INK, .5, over=0)
-    ws, gap = 184, 12
+    s += note(x0, y0 + 2, "SEVEN SPATIAL IDEAS", 19, -.6, INK, "Architect", 400)
+    s += note(x0 + 236, y0 + 2, "— small studies, pencil + marker + cut paper", 15, -.4, GRAPH, "Kalam", 300)
+    s += line(x0, y0 + 12, x0 + 220, y0 + 10, 1.0, TERRA, .7, over=4, wob=2)
+    ws, gap = 180, 16
     data = [
         ("Interconnected\nLiving", "clusters stitched by\nwalkable links", kw1),
         ("Privacy\n& Individuality", "offset door + baffle:\nthe home is never exposed", kw2),
@@ -533,13 +538,21 @@ def keywords(x0, y0):
         ("Incremental\nGrowth", "a frame that grows\nwith the family", kw7),
     ]
     for i, (t, cap, fn) in enumerate(data):
-        x = x0 + i * (ws + gap)
-        y = y0 + 54
-        if i in (1, 4, 6):
-            s += tracing(x - 8, y + 12, ws + 4, 186, rot=R.uniform(-1.2, 1.2), op=.55)
-        g = fn(x, y + 14)
-        s += f'<g filter="url(#pencil)">{g}</g>'
-        s += kw_frame(i + 1, x, y, ws, t, cap)
+        x = x0 + i * (ws + gap) + j(6)
+        y = y0 + 52 + j(7)
+        rot = R.uniform(-2.2, 2.2)
+        cx, cy = x + ws / 2, y + 120
+        card = ""
+        if i % 3 != 2:
+            card += (f'<rect x="{f(x - 6)}" y="{f(y - 34)}" width="{ws + 4}" height="{270}" '
+                     f'fill="{"#f9f7f1" if i % 2 else "#f3efe5"}" filter="url(#torn)"/>')
+        else:
+            card += tracing(x - 6, y - 34, ws + 4, 270, 0, op=.6)
+        card += f'<g filter="url(#pencil)">{fn(x, y + 14)}</g>'
+        card += kw_frame(i + 1, x, y, ws, t, cap)
+        s += f'<g transform="rotate({rot:.2f} {f(cx)} {f(cy)})">{card}</g>'
+        if i % 2 == 0:
+            s += tape(cx + j(20), y - 36, 58, 18, R.uniform(-12, 12))
     return s
 
 
@@ -554,15 +567,15 @@ def sheet(Wd, Hd, main_axon):
     s += header()
     # faint construction lines across sheet
     for yy in (372, 1318, 1700):
-        s += line(20, yy, W - 20, yy, .35, INK, .25, over=0)
-    s += line(1100, 80, 1100, 2040, .35, INK, .2, over=0)
+        s += line(R.uniform(20, 300), yy + j(3), R.uniform(1100, W - 20), yy + j(3), .45, GRAPH, .3, over=0, wob=3)
 
     # background collage photos (torn, multiplied)
-    s += torn_photo(1160, 404, 236, 146, "brick_grey.jpg", rot=2.2, op=.62)
-    s += torn_photo(1318, 508, 104, 86, "jaali_color.jpg", rot=-5, op=.95)
+    s += torn_photo(1156, 404, 244, 158, "photo_brick_copy.jpg", rot=2.6, op=.9)
+    s += torn_photo(1312, 500, 112, 92, "photo_jaali_col.jpg", rot=-6, op=.95)
+    s += tape(1170, 410, 56, 17, -30) + tape(1360, 498, 50, 16, 14)
     s += note(1160, 580, "local fired brick —\naffordable, repairable,\nfamiliar to every mistri", 12, -1)
     s += note(1330, 616, "jaali bond", 12, -3, TERRA_D)
-    s += torn_photo(44, 668, 120, 170, "jaali_grey.jpg", rot=-3, op=.6)
+    s += torn_photo(44, 664, 124, 176, "photo_jaali_copy.jpg", rot=-3.5, op=.85)
 
     # main axon
     OX, OY, SC = 452, 520, 13.2
@@ -579,7 +592,7 @@ def sheet(Wd, Hd, main_axon):
     def ann(wx, wy, wz, tx, ty, txt, anchor="start", rot=None, size=13.5):
         px, py = A.P(wx, wy, wz)
         out = leader(tx + (6 if anchor == "end" else -6), ty - 4, px, py)
-        return out + note(tx, ty, txt, size, rot, GRAPH, "Kalam", 300, anchor)
+        return out + note(tx, ty, txt, size + 2.5, rot, INK, "Kalam", 300, anchor)
     SP, GP = P_["SPAN"], P_["GAP"]
     s += ann(13.25, 13.25, 0, 300, 500, "shared cluster courtyard —\nchildren play under\nmany watching windows", "end", -1)
     s += ann(6.5, 6.5 + 1.6, 1.0, 300, 600, "private entrance +\nthara (raised step)", "end", .5)
@@ -613,12 +626,12 @@ def sheet(Wd, Hd, main_axon):
     s += threshold_plan(1150, 1352)
 
     # keywords
-    s += keywords(64, 1726)
+    s += keywords(64, 1714)
 
     # footer
-    s += line(64, 2046, W - 64, 2046, .6, INK, .7, over=0)
-    s += note(64, 2066, "PEOPLE CAN LIVE TOGETHER, SHARE SPACES AND BUILD A COMMUNITY — WITHOUT LOSING THEIR PRIVACY.", 11, 0, INK, "Archivo", 700)
-    s += note(W - 64, 2066, "brick · courtyard · thara · jaali · incremental  /  not to scale", 11, 0, GRAPH, "Archivo", 500, anchor="end")
+    s += note(70, 2072, "PEOPLE CAN LIVE TOGETHER, SHARE SPACES AND BUILD A COMMUNITY — WITHOUT LOSING THEIR PRIVACY.", 17, -.5, INK, "Architect", 400)
+    s += line(70, 2080, 900, 2084, 1.2, TERRA, .6, over=6, wob=3)
+    s += note(W - 70, 2072, "brick · courtyard · thara · jaali · incremental", 14, .5, GRAPH, "Kalam", 300, anchor="end")
     s += title()
     nx, ny = 1376, 146
     s += circle(nx, ny, 30, .8, INK, .8, 20)

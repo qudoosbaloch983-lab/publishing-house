@@ -33,12 +33,12 @@ class Axon:
         s = self.s
         ox, oy = self.ox, self.oy
         return (
-            f'<pattern id="brickY" patternUnits="userSpaceOnUse" width="8" height="6" '
+            f'<pattern id="brickY" patternUnits="userSpaceOnUse" width="4" height="2.8" '
             f'patternTransform="matrix({C * s:.3f} {S * s:.3f} 0 {s:.3f} {ox:.1f} {oy:.1f})">'
-            f'<image href="brick_tex.jpg" width="8" height="6" preserveAspectRatio="none"/></pattern>'
-            f'<pattern id="brickX" patternUnits="userSpaceOnUse" width="8" height="6" '
+            f'<image href="photo_brick_col.jpg" width="4" height="2.8" preserveAspectRatio="none"/></pattern>'
+            f'<pattern id="brickX" patternUnits="userSpaceOnUse" width="4" height="2.8" '
             f'patternTransform="matrix({-S * s:.3f} {C * s:.3f} 0 {s:.3f} {ox:.1f} {oy:.1f})">'
-            f'<image href="brick_tex.jpg" width="8" height="6" preserveAspectRatio="none"/></pattern>'
+            f'<image href="photo_brick_col.jpg" width="4" height="2.8" preserveAspectRatio="none"/></pattern>'
         )
 
     # ---------------------------------------------------------- faces
@@ -79,7 +79,8 @@ class Axon:
             s += fill(Fx, "#9c958a", .7 * op)
         elif style == "line":
             s += hatch(Fx, angle=R.choice([62, 70]), gap=4.2, w=.45, op=.45 * op)
-        s += fill(T, top_col or "#e3dccd", .55 * op)
+        if top_col or R.random() < .3:
+            s += mfill(T, "lgrey", .5 * op, angle=R.choice([30, 150]))
         if outline:
             kw = dict(w=.95, op=.85 * op, over=3, wob=.7)
             s += poly(Fy, **kw) + poly(Fx, closed=False, **kw)
@@ -213,14 +214,14 @@ class Axon:
         tx, ty = self.P(x, y, hgt)
         rr = r * self.s
         s = line(bx, by, tx, ty + rr * .3, 1.2, INK, .85, over=0)
-        s += f'<ellipse cx="{f(tx)}" cy="{f(ty)}" rx="{f(rr)}" ry="{f(rr * .85)}" fill="{OLIVE}" opacity=".42" filter="url(#wash)" style="mix-blend-mode:multiply"/>'
+        s += pencil_blob(tx, ty, rr, rr * .85, OLIVE, 1.0)
         s += scribble_crown(tx, ty, rr, rr * .85, w=.6, op=.6)
         return s
 
     def tree_shadow(self, x, y, r=2.2):
         cx, cy = self.P(x - 1.6, y + 1.0, 0)
         rr = r * self.s
-        return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rr * 1.05)}" ry="{f(rr * .55)}" fill="#3b3833" opacity=".16" filter="url(#wash)"/>'
+        return shade(ellipse_pts(cx, cy, rr * 1.05, rr * .55, 14), gap=3.4)
 
     def shadow(self, x0, y0, x1, y1, h):
         dx, dy = -0.42 * h, 0.22 * h

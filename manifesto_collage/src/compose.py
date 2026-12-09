@@ -31,6 +31,31 @@ DEFS = f"""
   <feComposite in="g2" in2="SourceAlpha" operator="in" result="speck"/>
   <feMerge><feMergeNode in="sh"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
 </filter>
+<filter id="cutpaper" x="-30%" y="-15%" width="160%" height="130%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="d0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="21" result="n"/>
+  <feDisplacementMap in="d0" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="1.8" result="b"/><feOffset in="b" dx="2.4" dy="3" result="bo"/>
+  <feFlood flood-color="#000" flood-opacity=".32"/><feComposite in2="bo" operator="in" result="sh"/>
+  <feFlood flood-color="#faf8f2"/><feComposite in2="d" operator="in" result="white"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="white"/></feMerge>
+</filter>
+<filter id="edge1" x="-20%" y="-10%" width="140%" height="120%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="0.9" result="d"/>
+  <feComposite in="d" in2="SourceAlpha" operator="out" result="ring"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="ring" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" seed="7" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 .15  0 0 0 0 .15  0 0 0 0 .15  0 0 0 2.4 -.35" result="gc"/>
+  <feComposite in="gc" in2="w" operator="in"/>
+</filter>
+<filter id="edge2" x="-20%" y="-10%" width="140%" height="120%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="d"/>
+  <feComposite in="d" in2="SourceAlpha" operator="out" result="ring"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="13" result="n"/>
+  <feDisplacementMap in="ring" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feFlood flood-color="#333"/><feComposite in2="w" operator="in"/>
+</filter>
 <filter id="grain" x="-5%" y="-5%" width="110%" height="110%">
   <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="g"/>
   <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.8 0 0 0 -0.35" result="g2"/>
@@ -53,6 +78,16 @@ DEFS = f"""
 <linearGradient id="figL" gradientUnits="userSpaceOnUse" x1="-25" y1="0" x2="25" y2="100"><stop offset="0" stop-color="#8d8a85"/><stop offset=".55" stop-color="#55524e"/><stop offset="1" stop-color="#3a3835"/></linearGradient>
 <linearGradient id="figM" gradientUnits="userSpaceOnUse" x1="-25" y1="0" x2="25" y2="100"><stop offset="0" stop-color="#5c5955"/><stop offset=".6" stop-color="#34322f"/><stop offset="1" stop-color="#22201e"/></linearGradient>
 <linearGradient id="figD" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="-25" y2="100"><stop offset="0" stop-color="#46433f"/><stop offset=".5" stop-color="#232120"/><stop offset="1" stop-color="#141312"/></linearGradient>
+<pattern id="gph" patternUnits="userSpaceOnUse" width="300" height="300"><image href="graphite.png" width="300" height="300"/></pattern>
+<pattern id="gphs" patternUnits="userSpaceOnUse" width="300" height="300"><image href="graphite_soft.png" width="300" height="300"/></pattern>
+<pattern id="mk_terra" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_terra.png" width="300" height="300"/></pattern>
+<pattern id="mk_terra_d" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_terra_d.png" width="300" height="300"/></pattern>
+<pattern id="mk_olive" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_olive.png" width="300" height="300"/></pattern>
+<pattern id="mk_grey" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_grey.png" width="300" height="300"/></pattern>
+<pattern id="mk_grey2" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_grey2.png" width="300" height="300"/></pattern>
+<pattern id="mk_cream" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_cream.png" width="300" height="300"/></pattern>
+<pattern id="mk_dark" patternUnits="userSpaceOnUse" width="300" height="300"><image href="mk_dark.png" width="300" height="300"/></pattern>
+<pattern id="paperPat" patternUnits="userSpaceOnUse" x="0" y="0" width="1485" height="2100"><image href="paper2.jpg" width="1485" height="2100" preserveAspectRatio="none"/></pattern>
 <pattern id="jaaliDots" patternUnits="userSpaceOnUse" width="3" height="3">
   <rect x=".4" y=".4" width="1.4" height="1.4" fill="#d9cbb5" opacity=".75"/>
 </pattern>
@@ -72,7 +107,10 @@ def fonts_css():
           ("Cormorant", 500, "italic", "cormorant-garamond-latin-500-italic"),
           ("Archivo", 500, "normal", "archivo-narrow-latin-500-normal"), ("Archivo", 700, "normal", "archivo-narrow-latin-700-normal"),
           ("Oswald", 300, "normal", "oswald-latin-300-normal"), ("Oswald", 500, "normal", "oswald-latin-500-normal"),
-          ("Typewriter", 400, "normal", "special-elite-latin-400-normal")]
+          ("Typewriter", 400, "normal", "special-elite-latin-400-normal"),
+          ("Architect", 400, "normal", "architects-daughter-latin-400-normal"), ("Nanum", 400, "normal", "nanum-pen-script-latin-400-normal"),
+          ("Gochi", 400, "normal", "gochi-hand-latin-400-normal"), ("Shadows", 400, "normal", "shadows-into-light-two-latin-400-normal"),
+          ("Courier", 400, "normal", "courier-prime-latin-400-normal"), ("Courier", 700, "normal", "courier-prime-latin-700-normal")]
     return "".join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{s};src:url(fonts/{fn}.woff2) format('woff2');}}"
                    for n, w, s, fn in ff)
 
@@ -80,7 +118,7 @@ def fonts_css():
 def build():
     body = []
     add = body.append
-    add(f'<image href="paper.jpg" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>')
+    add(f'<image href="paper2.jpg" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>')
     add(DG.sheet(W, H, main_axon))
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
            f'<defs>{DEFS}{DG.defs()}</defs>{"".join(body)}</svg>')

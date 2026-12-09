@@ -9,9 +9,9 @@ const path = require('path');
   await page.goto('file://' + dir + '/sheet.html');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);
-  await page.screenshot({ path: dir + '/sheet_raw.png', fullPage: false });
+  await page.screenshot({ path: dir + '/sheet_raw.png', fullPage: false, timeout: 300000 });
   if (process.argv[4] === 'pdf') {
-    await page.pdf({ path: dir + '/sheet.pdf', width: '297mm', height: '420mm', printBackground: true, scale: 297 / 1485 * 96 / 25.4 });
+    page.setDefaultTimeout(600000); await page.pdf({ path: dir + '/sheet.pdf', width: '297mm', height: '420mm', printBackground: true, scale: 297 / 1485 * 96 / 25.4 });
   }
   await browser.close();
   console.log('rendered');
