@@ -505,7 +505,7 @@ def concept_icon(sheet, i, cx, cy):
 
 
 # ----------------------------------------------------------- elevation
-def elevation(sheet, top, ground):
+def elevation(sheet, top, ground, tree_layer=None, people_layer=None):
     d = ImageDraw.Draw(sheet, "RGBA")
     pline(d, (40, ground), (2440, ground), col=INK, a=240, w=4, jit=0.8)
     pline(d, (60, ground + 12), (2420, ground + 12), col=GREY, a=90, w=1, jit=1.2, passes=1)
@@ -540,7 +540,7 @@ def elevation(sheet, top, ground):
     lay = Image.new("RGBA", sheet.size, (0, 0, 0, 0))
     for tx, th in ((110, 340), (900, 320), (1300, 330), (2340, 340)):
         tree(lay, tx, ground, th, spread=1.0)
-    sheet.alpha_composite(lay)
+    (tree_layer or sheet).alpha_composite(lay)
     d = ImageDraw.Draw(sheet, "RGBA")
     house(250, 380, 2, stair_side="r")
     # low boundary wall + gate between houses
@@ -556,7 +556,7 @@ def elevation(sheet, top, ground):
     house(1960, 300, 2, stair_side="r")
     for px_, h_, k_, f_ in ((200, 78, "man", 1), (720, 72, "woman", -1), (760, 50, "child", 1),
                            (1350, 76, "walker", 1), (1395, 74, "man", -1), (1825, 75, "woman", 1)):
-        put(sheet, k_, px_, ground, h_, facing=f_, tone=80, shadow=False)
+        put(people_layer or sheet, k_, px_, ground, h_, facing=f_, tone=80, shadow=False)
 
 
 if __name__ == "__main__":
