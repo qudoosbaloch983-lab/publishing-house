@@ -1,5 +1,5 @@
 const {
-  C, f, T, lab, cap, tag, sub, L, R, P, PG, PL, CI, G, lead, ground, fig,
+  BG, C, f, T, lab, cap, tag, sub, L, R, P, PG, PL, CI, G, lead, ground, fig,
   isoP, isoBox, isoOpen, charpai, table, stool,
 } = require('./lib');
 
@@ -102,8 +102,8 @@ function p1() {
       P(`M${hx},${py + ph - 27} A24,24 0 0 ${dir > 0 ? 1 : 0} ${x2},${py + ph - 3}`, { c: C.ink2, w: 0.6, dash: '2 2' });
   };
   s += door(px + 40, 1) + door(px + pw - 40, -1);
-  s += R(mid - 92, py + 52, 64, 18, { fill: C.paper, c: C.ink, w: 0.6 }) + tag(mid - 60, py + 65, 'FAMILY A', { anchor: 'middle', size: 9 });
-  s += R(mid + 28, py + 52, 64, 18, { fill: C.paper, c: C.ink, w: 0.6 }) + tag(mid + 60, py + 65, 'FAMILY B', { anchor: 'middle', size: 9 });
+  s += BG(mid - 92, py + 52, 64, 18, { fill: C.paper, c: C.ink, w: 0.6 }) + tag(mid - 60, py + 65, 'FAMILY A', { anchor: 'middle', size: 9 });
+  s += BG(mid + 28, py + 52, 64, 18, { fill: C.paper, c: C.ink, w: 0.6 }) + tag(mid + 60, py + 65, 'FAMILY B', { anchor: 'middle', size: 9 });
   s += lead(mid, py + 14, mid + 40, py - 12, 'party wall');
   // separate entries
   s += L(px + 52, py + ph + 40, px + 52, py + ph + 6, { w: 1.3, m: 'ah' }) + L(px + pw - 52, py + ph + 40, px + pw - 52, py + ph + 6, { w: 1.3, m: 'ah' });
@@ -188,7 +188,7 @@ function p2() {
   s += R(sx0 + sw - 40, sy0 + sw - 34, 24, 13, { fill: C.sand, c: C.ink, w: 0.7 });
   [[sx0 + sw - 46, sy0 + sw - 27], [sx0 + sw - 10, sy0 + sw - 27], [sx0 + sw - 28, sy0 + sw - 15]].forEach((p) => { s += CI(p[0], p[1], 3.2, { fill: C.ink }); });
   [[sx0 + 56, sy0 + 76], [sx0 + 66, sy0 + 84], [sx0 + 50, sy0 + 88]].forEach((p) => { s += CI(p[0], p[1], 2.4, { fill: C.ink }); });
-  s += R(cx - 34, cy - 7, 68, 14, { fill: C.paper, op: 0.85 });
+  s += BG(cx - 34, cy - 7, 68, 14, { fill: C.paper, op: 0.85 });
   s += tag(cx, cy + 3.5, 'SHARED SEHAN', { anchor: 'middle', size: 8.5 });
   [[px + 100, py + 46], [px + 100, py + S - 34], [px + 40, cy + 34], [px + S - 40, cy - 30]].forEach((p) => {
     s += lab(p[0], p[1], 'home', { anchor: 'middle', style: 'italic', size: 10 });
@@ -201,7 +201,7 @@ function p2() {
   [['HOUSE', 'private', C.sand], ['DOORSTEP', 'threshold', 'url(#thresh)'], ['SEHAN', 'shared', C.oliveL]].forEach((b, i) => {
     const x = rx + i * (bw + bg);
     s += R(x, 146, bw, 40, { fill: b[2], c: C.ink, w: 1 });
-    s += R(x + 18, 152, bw - 36, 14, { fill: C.paper, op: 0.85 });
+    s += BG(x + 18, 152, bw - 36, 14, { fill: C.paper, op: 0.85 });
     s += tag(x + bw / 2, 163, b[0], { anchor: 'middle', size: 9.5 });
     s += lab(x + bw / 2, 180, b[1], { anchor: 'middle', style: 'italic' });
     if (i < 2) s += L(x + bw + 1, 166, x + bw + bg - 1, 166, { w: 1.2, m: 'ah' });
@@ -338,7 +338,7 @@ function p3() {
   for (let i = 1; i < 6; i++) s += L(cx - 54 + i * 18, cy - 34, cx - 54 + i * 18, cy + 34, { w: 0.8, c: C.ink });
   s += L(cx - 54, cy, cx + 54, cy, { w: 0.6, c: C.ink2 });
   s += R(cx - 54, cy - 34, 108, 8, { fill: C.ink2 }) + R(cx - 54, cy + 26, 108, 8, { fill: C.ink2 });
-  s += R(cx - 64, cy + 50, 128, 30, { fill: C.paper });
+  s += BG(cx - 64, cy + 50, 128, 30, { fill: C.paper });
   s += tag(cx, cy + 62, 'COMMERCIAL AREA', { anchor: 'middle', size: 9.5 });
   s += lab(cx, cy + 76, 'all shops in one place', { anchor: 'middle', style: 'italic', size: 10 });
   cl.forEach((p, i) => {
@@ -403,8 +403,8 @@ function p3() {
   s += R(30, gy - 38, 96, 38, { fill: C.sandL, c: C.ink, w: 1.1 }) + L(30, gy - 32, 126, gy - 32, { w: 0.6, c: C.ink2 });
   s += fig(168, gy, 72, { g: 'w', dir: -1, arms: ['down', 'fwd'] });
   s += R(186, gy - 40, 10, 12, { fill: C.oliveM, c: C.ink, w: 0.6 });
-  s += P('M100,548 Q120,540 140,548', { c: C.olive, w: 1.3, m: 'ahO' }) + R(102, 527, 36, 14, { fill: C.paper, c: C.olive, w: 0.6 }) + lab(120, 537.5, 'goods', { anchor: 'middle', size: 9.5, fill: C.olive });
-  s += P('M140,574 Q120,582 100,574', { c: C.ink, w: 1.3, m: 'ah' }) + R(97, 582, 46, 14, { fill: C.paper, c: C.ink, w: 0.6 }) + lab(120, 592.5, 'payment', { anchor: 'middle', size: 9.5 });
+  s += P('M100,548 Q120,540 140,548', { c: C.olive, w: 1.3, m: 'ahO' }) + BG(102, 527, 36, 14, { fill: C.paper, c: C.olive, w: 0.6 }) + lab(120, 537.5, 'goods', { anchor: 'middle', size: 9.5, fill: C.olive });
+  s += P('M140,574 Q120,582 100,574', { c: C.ink, w: 1.3, m: 'ah' }) + BG(97, 582, 46, 14, { fill: C.paper, c: C.ink, w: 0.6 }) + lab(120, 592.5, 'payment', { anchor: 'middle', size: 9.5 });
   // shop 2: meeting & chatting
   s += fig(444, gy, 74, { g: 'm', dir: -1, arms: ['down', 'down'] });
   s += R(404, gy - 38, 76, 38, { fill: C.sandL, c: C.ink, w: 1.1 });
@@ -521,7 +521,7 @@ function p4() {
   s += R(xs[4] - 14, cy + 10, 28, 6, { fill: C.paper }) + fig(xs[4] - 4, cy + 10, 28, { g: 'w', fill: C.paper, arms: ['down', 'up'] }) + L(xs[4] + 12, cy + 6, xs[4] + 12, cy - 14, { w: 1.4, c: C.paper, m: 'ahS' });
   // return loop
   s += P(`M${xs[4]},${cy + rr + 46} L${xs[4]},${cy + rr + 58} L${xs[0]},${cy + rr + 58} L${xs[0]},${cy + rr + 46}`, { c: C.olive, w: 1.4, dash: '5 3', m: 'ahO' });
-  s += R(232, cy + rr + 50, 276, 16, { fill: C.paper });
+  s += BG(232, cy + rr + 50, 276, 16, { fill: C.paper });
   s += T(370, cy + rr + 62, 'skill exchange — trained women teach new learners', { size: 10.5, style: 'italic', anchor: 'middle', fill: C.olive });
   // widening circle
   const wy = cy + rr + 88;

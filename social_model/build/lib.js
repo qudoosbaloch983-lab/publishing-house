@@ -18,6 +18,7 @@ const C = {
   oliveXL: '#D8D9D1',
 };
 
+const S = { noText: false };
 const f = (n) => +(+n).toFixed(2);
 const pts = (a) => a.map((p) => `${f(p[0])},${f(p[1])}`).join(' ');
 
@@ -37,6 +38,7 @@ function T(x, y, str, o = {}) {
     size = 11, weight = 400, fill = C.ink, anchor = 'start', font = 'sans',
     ls = 0, style = 'normal', lh = 1.3, opacity = 1,
   } = o;
+  if (S.noText && !o.force) return '';
   const lines = Array.isArray(str) ? str : [str];
   const tsp = lines
     .map((l, i) => `<tspan x="${f(x)}" dy="${i === 0 ? 0 : f(size * lh)}">${esc(l)}</tspan>`)
@@ -51,6 +53,7 @@ const cap = (x, y, s, o = {}) => T(x, y, s, { size: 11, fill: C.ink, anchor: 'mi
 const tag = (x, y, s, o = {}) => T(x, y, s, { size: 9.5, weight: 600, ls: 1.4, fill: C.ink, ...o });
 // Sub-heading inside a panel
 function sub(x, y, s, o = {}) {
+  if (S.noText) return '';
   return `<rect x="${f(x)}" y="${f(y - 8)}" width="8" height="8" fill="${o.col || C.olive}"/>` +
     T(x + 15, y, s, { size: 11, weight: 600, ls: 1.8, fill: C.ink, font: 'sans' });
 }
@@ -72,6 +75,7 @@ const G = (tx, ty, inner, extra = '') => `<g transform="translate(${f(tx)},${f(t
 
 // leader line with dot + label
 function lead(x, y, tx, ty, s, o = {}) {
+  if (S.noText && !o.force) return '';
   const anchor = o.anchor || (tx >= x ? 'start' : 'end');
   const dx = anchor === 'start' ? 4 : anchor === 'end' ? -4 : 0;
   return CI(x, y, 1.8, { fill: C.ink }) + L(x, y, tx, ty, { w: 0.6, c: C.ink2 }) +
@@ -274,7 +278,8 @@ function stool(x, gy, h, w = 16) {
     L(x - w / 2 + 2, gy - h, x - w / 2 + 1, gy, { w: 1.4 }) + L(x + w / 2 - 2, gy - h, x + w / 2 - 1, gy, { w: 1.4 });
 }
 
+const BG = (...a) => (S.noText ? '' : R(...a));
 module.exports = {
-  C, f, pts, FONT, T, lab, cap, tag, sub, L, R, P, PG, PL, CI, G, lead, defs, ground, fig,
+  S, BG, C, f, pts, FONT, T, lab, cap, tag, sub, L, R, P, PG, PL, CI, G, lead, defs, ground, fig,
   isoP, isoBox, isoOpen, charpai, table, stool, esc,
 };
