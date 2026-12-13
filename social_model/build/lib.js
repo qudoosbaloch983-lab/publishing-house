@@ -2,20 +2,20 @@
 // All geometry is in board units (board = 2400 x 1697, A1 landscape proportion).
 
 const C = {
-  paper: '#F4F0E8',
-  paper2: '#EEE9DF',
-  ink: '#2B2A26',
-  ink2: '#5A574F',
-  ink3: '#8D8980',
-  grey: '#BDB9B0',
-  lgrey: '#DCD8CF',
-  sand: '#D9C6A0',
-  sandL: '#EADFC8',
-  sandD: '#B9A27A',
-  olive: '#6A7043',
-  oliveM: '#A0A47A',
-  oliveL: '#D3D6BC',
-  oliveXL: '#E3E5D3',
+  paper: '#F6EFE9',
+  paper2: '#EEE3DA',
+  ink: '#3A2E2B',
+  ink2: '#6E5D57',
+  ink3: '#A3948E',
+  grey: '#CDBFB7',
+  lgrey: '#A68275',   // commercial  (palette: A68275)
+  sand: '#E4B7A0',    // private     (palette: E4B7A0)
+  sandL: '#F1D9CC',
+  sandD: '#A68275',
+  olive: '#CA7966',   // accent / women's skills (palette: CA7966)
+  oliveM: '#9C9E93',
+  oliveL: '#B2B4A9',  // shared / sehan (palette: B2B4A9)
+  oliveXL: '#D8D9D1',
 };
 
 const f = (n) => +(+n).toFixed(2);
@@ -113,7 +113,7 @@ function markerS(id, col) {
 // ---------- ground line with earth hatch ----------
 function ground(x1, x2, y, o = {}) {
   const d = o.depth ?? 12;
-  return R(x1, y, x2 - x1, d, { fill: 'url(#earth)', c: 'none' }) +
+  return R(x1, y, x2 - x1, d, { fill: C.olive, c: 'none' }) +
     L(x1, y, x2, y, { w: o.w ?? 2, c: C.ink });
 }
 

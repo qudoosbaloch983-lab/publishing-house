@@ -10,9 +10,8 @@ function header(num, title, keys, statement, col) {
   let s = '';
   s += L(0, 0, PW, 0, { w: 2.4 });
   s += T(-3, 70, num, { font: 'head', size: 66, weight: 300, fill: C.olive, ls: -1 });
-  s += T(98, 34, title, { font: 'head', size: 25, weight: 500, ls: 2.6 });
-  s += T(99, 56, keys.toUpperCase(), { size: 10, weight: 600, ls: 2, fill: C.olive });
-  s += T(99, 78, statement, { size: 12, style: 'italic', fill: C.ink2 });
+  s += T(98, 44, title, { font: 'head', size: 27, weight: 500, ls: 2.6 });
+  s += T(99, 70, keys.toUpperCase(), { size: 10, weight: 600, ls: 2, fill: C.olive });
   s += R(PW - 34, 14, 34, 12, { fill: col, c: C.ink, w: 0.8 });
   s += L(0, 98, PW, 98, { w: 0.6, c: C.grey });
   return s;
@@ -76,10 +75,6 @@ function p1() {
   s += lab(674, gy - 120, 'own entrance', { anchor: 'middle' });
   // own roof
   s += lead(x1 - 40, ceil - 7, 660, ceil - 26, 'own roof');
-  // one family bracket
-  s += L(x0, ceil - 46, x1, ceil - 46, { w: 0.7, c: C.ink2 }) + L(x0, ceil - 51, x0, ceil - 41, { w: 0.7, c: C.ink2 }) + L(x1, ceil - 51, x1, ceil - 41, { w: 0.7, c: C.ink2 });
-  s += R((x0 + x1) / 2 - 86, ceil - 54, 172, 16, { fill: C.paper });
-  s += tag((x0 + x1) / 2, ceil - 42, 'ONE FAMILY · ONE HOUSE', { anchor: 'middle', size: 9, fill: C.olive });
   // room labels
   s += T(190, ceil + 20, 'KITCHEN / LIVING', { size: 9.5, weight: 600, ls: 1.4, anchor: 'middle', fill: C.ink2 });
   s += T(477, ceil + 20, 'ROOM', { size: 9.5, weight: 600, ls: 1.4, anchor: 'middle', fill: C.ink2 });
@@ -226,9 +221,6 @@ function p2() {
   s += fig(rx + 352, tg, 52, { g: 'm', dir: -1, arms: ['down', 'fwd'] });
   s += ground(rx, 716, tg, { depth: 8, w: 1.5 });
   s += R(rx, tg + 12, 126, 6, { fill: C.sand }) + R(rx + 126, tg + 12, 40, 6, { fill: 'url(#thresh)' }) + R(rx + 166, tg + 12, 716 - rx - 166, 6, { fill: C.oliveL });
-  s += lab(rx + 60, tg + 30, 'roofed · private', { anchor: 'middle', size: 9.5 });
-  s += lab(rx + 146, tg + 30, 'step', { anchor: 'middle', size: 9.5 });
-  s += lab(rx + 270, tg + 30, 'open to sky · shared', { anchor: 'middle', size: 9.5 });
 
   // balance
   const bx = 527, by = 380;
@@ -496,7 +488,6 @@ function p4() {
   s += L(612, 258, 704, 258, { w: 2 }) + L(616, 258, 614, gy, { w: 1.6 }) + L(700, 258, 702, gy, { w: 1.6 });
   s += L(606, gy, 624, gy, { w: 1.6 }) + L(694, gy, 712, gy, { w: 1.6 });
   [[630, C.sand], [650, C.oliveM], [670, C.oliveL], [690, C.sandD]].forEach(([x, col]) => { s += garment(x, 264, 22, 58, col); });
-  s += lead(658, 255, 690, 222, 'finished garments', { anchor: 'end', dy: -4 });
   s += lead(580, 340, 560, 290, 'watching', { anchor: 'end' });
   s += cap(150, gy + 28, 'learning from a trainer', { size: 10.5 });
   s += cap(420, gy + 28, 'cutting & stitching together', { size: 10.5 });
@@ -642,7 +633,6 @@ function p5() {
   s += PG([[hx - 20, hy + 16], [hx - 20, hy - 7], [hx, hy - 23], [hx + 20, hy - 7], [hx + 20, hy + 16]], { c: C.olive, w: 0.9, dash: '3 2' });
   s += lead(hx + 30, hy + 16, 640, hy + 30, 'family');
   s += lead(hx + 58, hy - 28, 640, hy - 46, 'neighbours');
-  s += lead(hx + 20, hy - 10, 640, hy - 8, 'home grows in place');
   s += cap(hx + 30, 690, 'home grows in place — neighbours stay neighbours', { size: 10.5 });
   return s;
 }
@@ -662,7 +652,7 @@ function icon(kind, x, y, col = C.ink) {
   }
 }
 function p6() {
-  let s = header('06', 'COMMUNITY NETWORK', 'one community at the centre',
+  let s = header('06', 'COMMUNITY NETWORK', '',
     'Six social layers held together as one community.', C.oliveM);
   const cx = 370, cy = 400, R0 = 218;
   // rings
