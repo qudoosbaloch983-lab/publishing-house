@@ -26,6 +26,7 @@ GROUND = ("#E6E1DB", "#CEC8C1", "#BDB6AE")
 
 C30 = math.cos(math.radians(30))
 out = []
+MARK = {}
 
 
 def f(v):
@@ -698,6 +699,7 @@ def sec_C(x0, y0, w, h):
     add(text(dx + 4, Y + 6.3, "NOW", 1.25, 600, "middle", TERRA, ls=0.3))
     add(text(dx + 25, Y + 6.3, "LATER", 1.25, 600, "middle", TERRA, ls=0.3))
     # user study strip
+    MARK["C_study"] = len(out)
     ys = y0 + 100
     add(text(x0 + 1, ys, "FROM THE USER STUDY", 1.45, 600, fill=TERRA, ls=0.35))
     items = [("5–13", "people under one roof"), ("✂", "stitching done at home"), ("₨", "rent + monthly budget pressure")]
@@ -973,9 +975,11 @@ def sec_E(x0, y0, w, h):
     for a, b in zip(lab_y[1:], lab_y[:-1]):
         add(arrow(lx + 1.5, a - 2.9, lx + 1.5, b + 1.7, GREY_D, 0.18, 0.8))
     # --- assembled housing community
+    MARK["E_stack_end"] = len(out)
     vx = x0 + 168
     add(arrow(x0 + 138, y0 + 37, vx - 2, y0 + 37, TERRA, 0.5, 2.0))
     add(text((x0 + 138 + vx) / 2 - 1, y0 + 34.6, "assembled", 1.5, 400, "middle", INK2, italic=True))
+    MARK["E_vig_start"] = len(out)
     W2, D2 = 30.0, 20.0
     k2 = 1.42
     vc = vx + 50
@@ -1008,10 +1012,12 @@ def sec_E(x0, y0, w, h):
     call(2.5, 2.0, 2.6, vc - 34, y0 + 16, "HOUSE + OWN ENTRY", "end")
     call(6.0, 6.0, 0, vc - 42, y0 + 30, "RESIDENTS MANAGE", "end")
     # result
+    MARK["E_vig_end"] = len(out)
     rx = x0 + w - 2
     add(text(rx, y0 + 55.5, "HOUSING COMMUNITY", 2.6, 500, "end", TERRA, ls=0.5))
     add(text(rx, y0 + 59.0, "affordable + socially supportive", 1.75, 400, "end", INK2, italic=True))
     # key / legend
+    MARK["E_key"] = len(out)
     kx, ky = x0 + w - 44, y0 + 12
     add(text(kx, ky, "KEY", 1.55, 600, fill=TERRA, ls=0.4))
     leg = [("line", GREY_D, "0.7,0.35", "water"), ("line", INK, "1.2,0.35,0.25,0.35", "sewerage"), ("line", TERRA, None, "electricity"),
