@@ -34,6 +34,8 @@ P = {
  'p4': ('roof_terrace', (200, 430, 1260, 1035)),
  'p5': ('courtyard_benches', (520, 0, 1358, 485)),
  'p6': ('street', (380, 120, 1300, 650)),
+ 'threshold': ('courtyard_overhead', (1010, 60, 1395, 600)),
+ 'jaali_parapet': ('courtyard_overhead', (0, 40, 560, 560)),
 }
 for k, (n, box) in P.items():
     im = Image.open(f'assets/{n}.jpg'); box = (box[0], box[1], min(box[2], im.width), min(box[3], im.height))

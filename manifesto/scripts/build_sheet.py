@@ -139,14 +139,16 @@ PRINCIPLES = [
 SITE_MARKS = [(1, 16, 24), (2, 54, 37.5), (3, 41, 41), (4, 93, 56)]
 
 
+CX, CY, R_IMG, R_RING = 148.5, 176, 64, 82   # the shared courtyard circle (mm)
+
+
 def build():
     lv = ''
     for i, (n, name, txt) in enumerate(LEVELS):
-        x = 100 + i * 46.4
+        x = 80 + i * 51
         lv += f'''
   <div class="lvl" style="left:{x}mm">
     {axo(n)}
-    <div class="lvl-bar l{n}"></div>
     <div class="lvl-name"><span class="num">{n}</span>{name}</div>
     <div class="lvl-txt">{txt}</div>
   </div>'''
@@ -162,6 +164,20 @@ def build():
   </div>'''
     marks = ''.join(f'<div class="mk" style="left:{x}%;top:{y}%">{n}</div>' for n, x, y in SITE_MARKS)
 
+    def home(x, y, w, h, img, pos='50% 50%'):
+        return f'<div class="ph home" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm"><img src="assets/{img}.jpg" style="object-position:{pos}"></div>'
+
+    def tag(n, x, y, title, txt, align='left', light=False):
+        col = 'color:#fff;' if light else ''
+        return (f'<div class="tag" style="left:{x}mm;top:{y}mm;text-align:{align};{col}">'
+                f'<b><span class="num">{n}</span>{title}</b><i>{txt}</i></div>')
+
+    def leader(pts, dot=True):
+        d = ' '.join(f'{a},{b}' for a, b in pts)
+        end = pts[-1]
+        c = f'<circle cx="{end[0]}" cy="{end[1]}" r=".9" fill="{CH}"/>' if dot else ''
+        return f'<polyline points="{d}" fill="none" stroke="{CH}" stroke-width=".18"/>{c}'
+
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Concept Manifesto — Connection Without Losing Privacy</title>
@@ -175,145 +191,134 @@ body {{ font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: {CH}; 
 .grain {{ position:absolute; inset:0; opacity:.33; mix-blend-mode:multiply; pointer-events:none }}
 .ln {{ position:absolute; background:{LINE} }}
 .h {{ height:.12mm }} .v {{ width:.12mm }}
-/* header */
 .kicker {{ font-weight:700; font-size:8.5pt; letter-spacing:.32em }}
 .meta {{ font-size:6.5pt; letter-spacing:.22em; color:#6d6862; text-transform:uppercase }}
-.t1, .t3 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:800; letter-spacing:-.025em; line-height:.86 }}
-.t1 {{ font-size:84pt }}
-.t3 {{ font-size:84pt; color:{TC} }}
-.t2 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:300; font-size:25pt; letter-spacing:.06em; line-height:1.02; color:{BROWN} }}
-.stmt {{ font-size:10.5pt; line-height:1.5; font-weight:400; color:{CH} }}
+.t1, .t3 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:800; letter-spacing:-.03em; line-height:.86 }}
+.t1 {{ font-size:78pt }}
+.t3 {{ font-size:78pt; color:{TC} }}
+.t2 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:300; font-size:22pt; letter-spacing:.06em; line-height:1.02; color:{BROWN} }}
+.stmt {{ font-size:10pt; line-height:1.5; color:{CH} }}
 .stmt b {{ font-weight:600 }}
 /* collage */
-.ph {{ position:absolute; overflow:hidden; background:#ddd }}
+.ph {{ position:absolute; overflow:hidden }}
 .ph img {{ width:100%; height:100%; object-fit:cover; display:block }}
-.bw img {{ filter: grayscale(1) sepia(.16) contrast(1.1) brightness(1.04) }}
-.warm img {{ filter: saturate(.72) sepia(.12) contrast(1.05) }}
+.home {{ outline:.6mm solid {BG}; box-shadow: 0 .6mm 2mm rgba(40,30,20,.16) }}
+.home img, .bw img {{ filter: grayscale(1) sepia(.15) contrast(1.12) brightness(1.03) }}
+.disk {{ position:absolute; border-radius:50%; overflow:hidden; box-shadow: 0 1mm 4mm rgba(40,30,20,.22) }}
+.disk img {{ width:100%; height:100%; object-fit:cover; filter: saturate(.8) sepia(.1) contrast(1.05) }}
 .tcb {{ position:absolute; background:{TC} }}
-.tcb.mul {{ mix-blend-mode:multiply; opacity:.92 }}
 .sk {{ position:absolute; pointer-events:none }}
 .sk img {{ width:100%; height:100%; object-fit:cover; display:block }}
-.lab {{ position:absolute; font-size:6pt; letter-spacing:.16em; font-weight:600; text-transform:uppercase; white-space:nowrap }}
-.lab i {{ font-style:normal; font-weight:400; color:#6d6862; letter-spacing:.08em; text-transform:none; font-size:6.3pt; display:block; margin-top:.6mm }}
-.dot {{ position:absolute; width:1.6mm; height:1.6mm; border-radius:50%; background:{TC}; transform:translate(-50%,-50%) }}
-/* section heads */
+.tag {{ position:absolute; width:58mm }}
+.tag b {{ display:flex; align-items:center; gap:1.8mm; font-size:8pt; font-weight:700; letter-spacing:.16em }}
+.tag[style*='#fff'] i {{ color:#f7e9df }}
+.tag[style*='#fff'] .num {{ background:#fff; color:{TC} }}
+.tag i {{ display:block; font-style:normal; font-size:7pt; line-height:1.4; color:#4a4642; margin-top:1.2mm; padding-left:6mm }}
+.num {{ display:inline-flex; flex:none; width:4.2mm; height:4.2mm; border-radius:50%; background:{CH}; color:#fff; font-size:6.5pt;
+        align-items:center; justify-content:center; letter-spacing:0; font-weight:700 }}
 .sh {{ position:absolute; display:flex; align-items:baseline; gap:3mm }}
 .sh .n {{ font-size:7pt; font-weight:700; color:{TC}; letter-spacing:.1em }}
 .sh .t {{ font-size:9pt; font-weight:700; letter-spacing:.3em }}
 .sh .s {{ font-size:6.6pt; color:#6d6862; letter-spacing:.06em }}
-/* hierarchy */
+/* hierarchy row */
 .site {{ position:absolute; overflow:hidden }}
 .site img {{ width:100%; height:100%; display:block; filter: saturate(.55) sepia(.12) contrast(1.05) }}
-.mk {{ position:absolute; width:4.6mm; height:4.6mm; margin:-2.3mm 0 0 -2.3mm; border-radius:50%; background:{CH}; color:#fff;
-       font-size:7pt; font-weight:700; display:flex; align-items:center; justify-content:center; border:.35mm solid #fff }}
-.lvl {{ position:absolute; top:281mm; width:43mm }}
-.axo {{ width:43mm; height:30.3mm; display:block }}
-.lvl-bar {{ height:1.5mm; margin:1.6mm 0 2.2mm; border:.2mm solid {TC} }}
-.l1 {{ background:{TC} }} .l2 {{ background:{TC}; opacity:.7 }} .l3 {{ background:{TC}; opacity:.4 }} .l4 {{ background:transparent }}
-.lvl-name {{ font-size:8.3pt; font-weight:700; letter-spacing:.16em; display:flex; align-items:center; gap:2mm }}
-.num {{ display:inline-flex; width:4.2mm; height:4.2mm; border-radius:50%; background:{CH}; color:#fff; font-size:6.5pt;
-        align-items:center; justify-content:center; letter-spacing:0 }}
-.lvl-txt {{ font-size:7pt; line-height:1.42; color:#4a4642; margin-top:1.4mm }}
-.arrow {{ position:absolute; font-size:6.2pt; letter-spacing:.24em; color:#6d6862 }}
+.mk {{ position:absolute; width:4.2mm; height:4.2mm; margin:-2.1mm 0 0 -2.1mm; border-radius:50%; background:{CH}; color:#fff;
+       font-size:6.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; border:.3mm solid #fff }}
+.lvl {{ position:absolute; top:302mm; width:47mm }}
+.axo {{ width:44mm; height:31mm; display:block }}
+.lvl-name {{ font-size:8pt; font-weight:700; letter-spacing:.16em; display:flex; align-items:center; gap:2mm; margin-top:1mm }}
+.lvl-txt {{ font-size:6.9pt; line-height:1.42; color:#4a4642; margin-top:1.2mm; padding-left:6.2mm }}
 /* principles */
-.pr {{ position:absolute; top:356mm; width:41.6mm }}
-.pr-img {{ width:41.6mm; height:24mm; overflow:hidden }}
+.pr {{ position:absolute; top:360mm; width:41.6mm }}
+.pr-img {{ width:41.6mm; height:21mm; overflow:hidden }}
 .pr-img img {{ width:100%; height:100%; object-fit:cover; filter: saturate(.55) sepia(.14) contrast(1.06) }}
-.pr-ico {{ position:absolute; left:0; top:17mm; width:10mm; height:10mm; background:{TC}; padding:1.6mm }}
+.pr-ico {{ position:absolute; left:0; top:14.5mm; width:9.5mm; height:9.5mm; background:{TC}; padding:1.5mm }}
 .ico {{ width:100%; height:100%; display:block }}
-.pr-name {{ margin-top:5mm; font-size:7.2pt; font-weight:700; letter-spacing:.11em; line-height:1.25 }}
+.pr-name {{ margin-top:4.6mm; font-size:7.2pt; font-weight:700; letter-spacing:.11em; line-height:1.25 }}
 .pr-name span {{ color:{TC}; margin-right:1.6mm }}
-.pr-cap {{ font-size:6.8pt; line-height:1.4; color:#4a4642; margin-top:1.2mm }}
-.foot {{ position:absolute; top:410mm; left:14mm; right:14mm; display:flex; justify-content:space-between; font-size:6.2pt;
+.pr-cap {{ font-size:6.8pt; line-height:1.4; color:#4a4642; margin-top:1.1mm }}
+.foot {{ position:absolute; top:411mm; left:14mm; right:14mm; display:flex; justify-content:space-between; font-size:6.2pt;
          letter-spacing:.2em; color:#6d6862; text-transform:uppercase }}
 </style></head>
 <body>
 <svg class="grain" width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
 <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .40  0 0 0 .16 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<!-- ============ HEADER ============ -->
+<!-- ================= HEADER ================= -->
 <div class="abs kicker" style="left:14mm;top:12mm">CONCEPT MANIFESTO</div>
 <div class="abs meta" style="right:14mm;top:12.6mm">Housing Cluster &nbsp;·&nbsp; Sheet 01</div>
 <div class="ln h" style="left:14mm;right:14mm;top:18mm"></div>
-
-<div class="abs t1" style="left:12.4mm;top:23mm">CONNECTION</div>
-<div class="abs t2" style="left:14.4mm;top:55.5mm">WITHOUT<br>LOSING</div>
-<div class="abs t3" style="left:68mm;top:53mm">PRIVACY</div>
-<div class="tcb" style="left:197mm;top:56mm;width:4.5mm;height:22mm"></div>
-<svg class="abs" style="left:228mm;top:21mm;width:55mm;height:31mm" viewBox="0 0 55 31">
-  <circle cx="40" cy="15.5" r="14.5" fill="none" stroke="{TC}" stroke-width=".25" stroke-dasharray=".9 .9"/>
-  <circle cx="40" cy="15.5" r="10.5" fill="{TC}" fill-opacity=".18"/>
-  <circle cx="40" cy="15.5" r="6.5" fill="{TC}" fill-opacity=".5"/>
-  <circle cx="40" cy="15.5" r="2.8" fill="{TC}"/>
-  <g font-family="Inter" font-size="1.9" letter-spacing=".25" fill="#5d5853" text-anchor="end">
-    <text x="22" y="7.2">PUBLIC</text><text x="22" y="12.4">SEMI-PUBLIC</text><text x="22" y="17.6">SEMI-PRIVATE</text><text x="22" y="22.8" fill="{TC}" font-weight="700">PRIVATE</text></g>
-  <g stroke="#9C968E" stroke-width=".12"><line x1="23" y1="6.6" x2="28.2" y2="6.6"/><line x1="23" y1="11.8" x2="30.4" y2="11.8"/><line x1="23" y1="17" x2="33.6" y2="17"/><line x1="23" y1="22.2" x2="37.6" y2="16.6"/></g>
-</svg>
-<div class="abs stmt" style="left:205mm;top:55.5mm;width:78mm">
+<div class="abs t1" style="left:12.6mm;top:23mm">CONNECTION</div>
+<div class="abs t2" style="left:14.4mm;top:52.5mm">WITHOUT<br>LOSING</div>
+<div class="abs t3" style="left:65mm;top:50.5mm">PRIVACY</div>
+<div class="tcb" style="left:205mm;top:24mm;width:3.2mm;height:21mm"></div>
+<div class="abs stmt" style="left:212mm;top:23mm;width:71mm">
   Creating an <b>interconnected living environment</b> where homes, people and shared spaces come together,
-  while preserving the <b>privacy and individuality</b> of every household.
-</div>
+  while preserving the <b>privacy and individuality</b> of every household.</div>
+<div class="abs meta" style="left:212mm;top:61mm;width:71mm;line-height:1.6;letter-spacing:.14em">
+  Read from the centre out: <b style="color:{TC}">courtyard</b> · threshold · home · street</div>
 
-<!-- ============ COLLAGE ============ -->
-<div class="ln h" style="left:14mm;right:14mm;top:89mm"></div>
-<!-- fine technical grid -->
-<div class="ln v" style="left:70mm;top:89mm;height:178mm;opacity:.7"></div>
-<div class="ln v" style="left:148.5mm;top:89mm;height:178mm;opacity:.5"></div>
-<div class="ln v" style="left:228mm;top:89mm;height:166mm;opacity:.7"></div>
-<div class="ln h" style="left:14mm;right:14mm;top:150mm;opacity:.6"></div>
-<div class="ln h" style="left:14mm;right:14mm;top:236mm;opacity:.6"></div>
+<!-- ================= COLLAGE: the courtyard circle and the homes around it ================= -->
+<div class="ln h" style="left:14mm;right:14mm;top:74mm"></div>
+<!-- the actual cluster plan, traced, sits behind everything -->
+<div class="sk" style="left:{CX-96}mm;top:{CY-75}mm;width:192mm;height:145mm;opacity:.28"><img src="assets/site_top_sketch.png"></div>
+<div class="ln v" style="left:{CX}mm;top:76mm;height:214mm;opacity:.55"></div>
+<div class="ln h" style="left:14mm;right:14mm;top:{CY}mm;opacity:.45"></div>
 
-<!-- line sketches traced from the model views -->
-<div class="sk" style="left:150mm;top:92mm;width:125mm;height:94mm;opacity:.45"><img src="assets/street_sketch.png"></div>
-<div class="sk" style="left:14mm;top:188mm;width:92mm;height:73mm;opacity:.5"><img src="assets/park_fountain_sketch.png"></div>
+<!-- public ground: the park and the street, one continuous band -->
+<div class="ph bw" style="left:14mm;top:244mm;width:112mm;height:44mm"><img src="assets/plaza_canopy.jpg" style="object-position:50% 62%"></div>
+<div class="ph bw" style="left:126mm;top:244mm;width:157mm;height:44mm"><img src="assets/street.jpg" style="object-position:50% 58%"></div>
+<div class="tcb" style="left:14mm;top:288mm;width:269mm;height:1.6mm"></div>
 
-<!-- circle geometry -->
 <svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
-  <circle cx="148.5" cy="176" r="84" fill="none" stroke="{TC}" stroke-width=".28" stroke-dasharray="1.1 1.1"/>
-  <circle cx="148.5" cy="176" r="62" fill="none" stroke="{LINE}" stroke-width=".14"/>
-  <circle cx="148.5" cy="176" r="1.2" fill="{TC}"/>
-  <line x1="148.5" y1="92" x2="148.5" y2="98" stroke="{TC}" stroke-width=".3"/>
+  <circle cx="{CX}" cy="{CY}" r="{R_RING}" fill="{BG}" fill-opacity=".72" stroke="{TC}" stroke-width=".3" stroke-dasharray="1.2 1.1"/>
+  <circle cx="{CX}" cy="{CY}" r="{R_RING+11}" fill="none" stroke="{LINE}" stroke-width=".14"/>
 </svg>
 
-<!-- private: roof terrace with jaali -->
-<div class="tcb" style="left:176mm;top:140mm;width:36mm;height:20mm"></div>
-<div class="ph bw" style="left:186mm;top:96mm;width:90mm;height:56mm"><img src="assets/roof_terrace.jpg" style="object-position:30% 45%"></div>
-<!-- semi-public: courtyard seating & tree -->
-<div class="tcb" style="left:20mm;top:146mm;width:44mm;height:38mm"></div>
-<div class="ph bw" style="left:24mm;top:104mm;width:84mm;height:56mm"><img src="assets/courtyard_benches.jpg" style="object-position:50% 70%"></div>
-<!-- hero: shared courtyard between jaali terraces (Scene 2) -->
-<div class="ph warm" style="left:78mm;top:142mm;width:132mm;height:92mm;box-shadow:0 .8mm 2.4mm rgba(40,30,20,.18)"><img src="assets/courtyard_overhead.jpg" style="object-position:50% 50%"></div>
-<div class="tcb mul" style="left:78mm;top:220mm;width:46mm;height:14mm"></div>
-<!-- public: pedestrian street (Scene 5) -->
-<div class="ph bw" style="left:218mm;top:166mm;width:58mm;height:92mm"><img src="assets/street.jpg" style="object-position:47% 50%"></div>
-<div class="tcb" style="left:194mm;top:236mm;width:21mm;height:24mm"></div>
-<!-- neighbourhood park / fountain -->
-<div class="ph bw" style="left:24mm;top:198mm;width:60mm;height:46mm"><img src="assets/park_fountain.jpg" style="object-position:45% 60%"></div>
+<!-- semi-public: the shared courtyard (Scene 2) as the heart -->
+<div class="disk" style="left:{CX-R_IMG}mm;top:{CY-R_IMG}mm;width:{2*R_IMG}mm;height:{2*R_IMG}mm"><img src="assets/courtyard_overhead.jpg" style="object-position:48% 50%"></div>
 
-<!-- annotations -->
-<div class="lab" style="left:214mm;top:154mm">Private &nbsp;—&nbsp; roof terrace<i>Jaali screens: see without being seen</i></div>
-<div class="lab" style="left:24mm;top:161.5mm;color:#fff">Semi-public<i style="color:#f6e8de">Seating under the courtyard tree</i></div>
-<div class="lab" style="left:218mm;top:261mm">Public &nbsp;—&nbsp; pedestrian street<i>Continuous, shaded, lit for walking</i></div>
-<div class="lab" style="left:24mm;top:246mm">Neighbourhood park<i>Fountain, swings and benches</i></div>
-<div class="lab" style="left:127mm;top:237.5mm">Semi-private &nbsp;—&nbsp; threshold<i>Doors, steps and jaali parapets</i></div>
-<div class="lab" style="left:81mm;top:223.5mm;color:#fff">The shared courtyard</div>
-<div class="arrow" style="left:14mm;top:92mm;writing-mode:vertical-rl;transform:rotate(180deg)">PRIVATE ⟶ PUBLIC</div>
+<!-- semi-private: terracotta thresholds where each home meets the courtyard -->
+<div class="tcb" style="left:96mm;top:118mm;width:16mm;height:16mm"></div>
+<div class="tcb" style="left:187mm;top:120mm;width:13mm;height:13mm"></div>
+<div class="tcb" style="left:79mm;top:196mm;width:12mm;height:16mm"></div>
+<div class="tcb" style="left:206mm;top:203mm;width:12mm;height:16mm"></div>
 
-<!-- ============ SPATIAL HIERARCHY ============ -->
-<div class="ln h" style="left:14mm;right:14mm;top:269mm"></div>
-<div class="sh" style="left:14mm;top:272.5mm"><span class="n">02</span><span class="t">SPATIAL HIERARCHY</span>
-  <span class="s">Four graded layers between the family and the city, read on the actual cluster plan.</span></div>
-<div class="site" style="left:14mm;top:281mm;width:80mm;height:60.4mm"><img src="assets/site_top.jpg">{marks}</div>
-<div class="abs meta" style="left:14mm;top:342.6mm;font-size:5.8pt">Cluster top view &nbsp;·&nbsp; 1–4 hierarchy zones</div>
+<!-- private: the homes, each a distinct frame -->
+{home(24, 82, 80, 46, 'roof_terrace', '30% 55%')}
+{home(196, 84, 78, 44, 'p3', '50% 40%')}
+{home(18, 154, 64, 50, 'jaali_parapet', '40% 50%')}
+{home(214, 150, 56, 66, 'threshold', '50% 40%')}
+
+<!-- the courtyard's own fountain, cut from the render, on the public ground -->
+<img class="abs" src="assets/cut/fountain.png" style="left:{CX-11}mm;top:226mm;height:52mm;filter:saturate(.6) sepia(.15) drop-shadow(0 .8mm 1mm rgba(0,0,0,.25))">
+
+<!-- leaders + tags -->
+<svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
+  {leader([(24, 134), (70, 134), (78, 120)])}
+  {leader([(270, 222), (230, 222), (212, 213)])}
+  {leader([(30, 226), (80, 226), (100, 214)])}
+</svg>
+{tag(1, 24, 135.5, 'PRIVATE &nbsp;·&nbsp; THE HOME', 'Roof terraces, jaali parapets and recessed windows keep family life private.')}
+{tag(2, 222, 223.5, 'SEMI-PRIVATE', 'Thresholds: doors, steps and otla where neighbours meet on the family’s terms.')}
+{tag(3, 18, 227.5, 'SEMI-PUBLIC', 'The shared courtyard: benches, tree, swings.')}
+<div class="tcb" style="left:226mm;top:248mm;width:53mm;height:15mm"></div>
+{tag(4, 228.5, 250.3, 'PUBLIC', 'Pedestrian street and plaza.', light=True)}
+
+<!-- ================= SPATIAL HIERARCHY ================= -->
+<div class="sh" style="left:14mm;top:294mm"><span class="n">02</span><span class="t">SPATIAL HIERARCHY</span>
+  <span class="s">The same four layers, on the actual cluster plan and in axonometric.</span></div>
+<div class="site" style="left:14mm;top:302mm;width:60mm;height:45.3mm"><img src="assets/site_top.jpg">{marks}</div>
 {lv}
 
-<!-- ============ PRINCIPLES ============ -->
-<div class="ln h" style="left:14mm;right:14mm;top:347mm"></div>
-<div class="sh" style="left:14mm;top:350.2mm"><span class="n">03</span><span class="t">KEY ARCHITECTURAL PRINCIPLES</span></div>
+<!-- ================= PRINCIPLES ================= -->
+<div class="ln h" style="left:14mm;right:14mm;top:351mm"></div>
+<div class="sh" style="left:14mm;top:354mm"><span class="n">03</span><span class="t">KEY ARCHITECTURAL PRINCIPLES</span></div>
 {pr}
 
-<div class="ln h" style="left:14mm;right:14mm;top:407mm"></div>
-<div class="foot"><span>Connection without losing privacy</span><span>Images: project D5 renders &nbsp;·&nbsp; Sketches traced from the model</span><span>A3 &nbsp;·&nbsp; 01</span></div>
+<div class="ln h" style="left:14mm;right:14mm;top:407.5mm"></div>
+<div class="foot"><span>Connection without losing privacy</span><span>Images: project D5 renders &nbsp;·&nbsp; plan sketch traced from the model</span><span>A3 &nbsp;·&nbsp; 01</span></div>
 </body></html>'''
     open('manifesto.html', 'w').write(html)
 
