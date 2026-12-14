@@ -2,197 +2,205 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Concept Manifesto — Connection Without Losing Privacy</title>
 <style>
-@page { size: 297mm 420mm; margin: 0 }
-* { box-sizing: border-box; margin: 0; padding: 0 }
-html, body { width: 297mm; height: 420mm; background: #F3EEE6 }
-body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: #2A2826; position: relative; overflow: hidden;
-        -webkit-print-color-adjust: exact; print-color-adjust: exact }
-.abs { position: absolute }
-.grain { position:absolute; inset:0; opacity:.33; mix-blend-mode:multiply; pointer-events:none }
-.ln { position:absolute; background:#9C968E }
-.h { height:.12mm } .v { width:.12mm }
-.kicker { font-weight:700; font-size:8.5pt; letter-spacing:.32em }
-.meta { font-size:6.5pt; letter-spacing:.22em; color:#6d6862; text-transform:uppercase }
-.t1, .t3 { font-family:'Inter Display','Inter',sans-serif; font-weight:800; letter-spacing:-.03em; line-height:.86 }
-.t1 { font-size:78pt }
-.t3 { font-size:78pt; color:#B9573A }
-.t2 { font-family:'Inter Display','Inter',sans-serif; font-weight:300; font-size:22pt; letter-spacing:.06em; line-height:1.02; color:#6E5240 }
-.stmt { font-size:10pt; line-height:1.5; color:#2A2826 }
-.stmt b { font-weight:600 }
-/* collage */
-.ph { position:absolute; overflow:hidden }
-.ph img { width:100%; height:100%; object-fit:cover; display:block }
-.home { outline:.6mm solid #F3EEE6; box-shadow: 0 .6mm 2mm rgba(40,30,20,.16) }
-.home img, .bw img { filter: grayscale(1) sepia(.15) contrast(1.12) brightness(1.03) }
-.disk { position:absolute; border-radius:50%; overflow:hidden; box-shadow: 0 1mm 4mm rgba(40,30,20,.22) }
-.disk img { width:100%; height:100%; object-fit:cover; filter: saturate(.8) sepia(.1) contrast(1.05) }
-.tcb { position:absolute; background:#B9573A }
-.sk { position:absolute; pointer-events:none }
-.sk img { width:100%; height:100%; object-fit:cover; display:block }
-.tag { position:absolute; width:58mm }
-.tag b { display:flex; align-items:center; gap:1.8mm; font-size:8pt; font-weight:700; letter-spacing:.16em }
-.tag[style*='#fff'] i { color:#f7e9df }
-.tag[style*='#fff'] .num { background:#fff; color:#B9573A }
-.tag i { display:block; font-style:normal; font-size:7pt; line-height:1.4; color:#4a4642; margin-top:1.2mm; padding-left:6mm }
-.num { display:inline-flex; flex:none; width:4.2mm; height:4.2mm; border-radius:50%; background:#2A2826; color:#fff; font-size:6.5pt;
-        align-items:center; justify-content:center; letter-spacing:0; font-weight:700 }
-.sh { position:absolute; display:flex; align-items:baseline; gap:3mm }
-.sh .n { font-size:7pt; font-weight:700; color:#B9573A; letter-spacing:.1em }
-.sh .t { font-size:9pt; font-weight:700; letter-spacing:.3em }
-.sh .s { font-size:6.6pt; color:#6d6862; letter-spacing:.06em }
-/* hierarchy row */
-.site { position:absolute; overflow:hidden }
-.site img { width:100%; height:100%; display:block; filter: saturate(.55) sepia(.12) contrast(1.05) }
-.mk { position:absolute; width:4.2mm; height:4.2mm; margin:-2.1mm 0 0 -2.1mm; border-radius:50%; background:#2A2826; color:#fff;
-       font-size:6.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; border:.3mm solid #fff }
-.lvl { position:absolute; top:302mm; width:47mm }
-.axo { width:44mm; height:31mm; display:block }
-.lvl-name { font-size:8pt; font-weight:700; letter-spacing:.16em; display:flex; align-items:center; gap:2mm; margin-top:1mm }
-.lvl-txt { font-size:6.9pt; line-height:1.42; color:#4a4642; margin-top:1.2mm; padding-left:6.2mm }
-/* principles */
-.pr { position:absolute; top:360mm; width:41.6mm }
-.pr-img { width:41.6mm; height:21mm; overflow:hidden }
-.pr-img img { width:100%; height:100%; object-fit:cover; filter: saturate(.55) sepia(.14) contrast(1.06) }
-.pr-ico { position:absolute; left:0; top:14.5mm; width:9.5mm; height:9.5mm; background:#B9573A; padding:1.5mm }
-.ico { width:100%; height:100%; display:block }
-.pr-name { margin-top:4.6mm; font-size:7.2pt; font-weight:700; letter-spacing:.11em; line-height:1.25 }
-.pr-name span { color:#B9573A; margin-right:1.6mm }
-.pr-cap { font-size:6.8pt; line-height:1.4; color:#4a4642; margin-top:1.1mm }
-.foot { position:absolute; top:411mm; left:14mm; right:14mm; display:flex; justify-content:space-between; font-size:6.2pt;
-         letter-spacing:.2em; color:#6d6862; text-transform:uppercase }
+@font-face { font-family:'Arch'; src:url('fonts/ArchitectsDaughter.woff2') format('woff2') }
+@page { size:297mm 420mm; margin:0 }
+* { box-sizing:border-box; margin:0; padding:0 }
+html, body { width:297mm; height:420mm }
+body { position:relative; overflow:hidden; background:#E9E8E6 url('assets/paper.jpg') center/cover; color:#2E2D2B;
+       font-family:'Arch', 'Comic Neue', cursive; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+.abs { position:absolute }
+.ln { position:absolute; background:#2E2D2B }
+.h { height:.25mm } .v { width:.2mm; opacity:.55 }
+.kick { font-size:17pt; letter-spacing:.04em }
+.t1 { font-size:60pt; line-height:1; letter-spacing:.01em }
+.t2 { font-size:36pt; line-height:1; letter-spacing:.01em }
+.stmt { font-size:13.5pt; line-height:1.45 }
+.cap { font-size:9pt; color:#55524e }
+.sec { font-size:15pt; letter-spacing:.03em }
+.gr { position:absolute; left:224mm; width:60mm; text-align:center }
+.gsk { width:60mm; height:31mm; display:block }
+.gname { font-size:10.5pt; margin-top:.6mm; letter-spacing:.04em }
+.gsub { font-size:8.4pt; color:#55524e }
+.cc { position:absolute; top:356mm; width:44.8mm; text-align:center }
+.csk { width:44mm; height:23.5mm; display:block; margin:0 auto }
+.cname { font-size:9.6pt; line-height:1.25; margin-top:2mm; letter-spacing:.03em }
+.hero { position:absolute; overflow:hidden }
+.hero img { width:100%; height:100%; object-fit:cover; object-position:55% 50%; display:block }
 </style></head>
 <body>
-<svg class="grain" width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
-<feColorMatrix values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .40  0 0 0 .16 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<!-- ================= HEADER ================= -->
-<div class="abs kicker" style="left:14mm;top:12mm">CONCEPT MANIFESTO</div>
-<div class="abs meta" style="right:14mm;top:12.6mm">Housing Cluster &nbsp;·&nbsp; Sheet 01</div>
-<div class="ln h" style="left:14mm;right:14mm;top:18mm"></div>
-<div class="abs t1" style="left:12.6mm;top:23mm">CONNECTION</div>
-<div class="abs t2" style="left:14.4mm;top:52.5mm">WITHOUT<br>LOSING</div>
-<div class="abs t3" style="left:65mm;top:50.5mm">PRIVACY</div>
-<div class="tcb" style="left:205mm;top:24mm;width:3.2mm;height:21mm"></div>
-<div class="abs stmt" style="left:212mm;top:23mm;width:71mm">
-  Creating an <b>interconnected living environment</b> where homes, people and shared spaces come together,
-  while preserving the <b>privacy and individuality</b> of every household.</div>
-<div class="abs meta" style="left:212mm;top:61mm;width:71mm;line-height:1.6;letter-spacing:.14em">
-  Read from the centre out: <b style="color:#B9573A">courtyard</b> · threshold · home · street</div>
+<!-- ============ HEADER ============ -->
+<div class="abs kick" style="left:16mm;top:13mm">CONCEPT MANIFESTO</div>
+<div class="ln h" style="left:14mm;top:22.5mm;width:84mm"></div>
+<div class="abs t1" style="left:14mm;top:28mm">CONNECTION</div>
+<img class="abs" src="assets/wash.png" style="left:12mm;top:51.5mm;width:176mm;height:28mm">
+<div class="abs t2" style="left:18mm;top:57mm">WITHOUT LOSING PRIVACY</div>
+<div class="ln" style="left:22mm;top:87mm;width:.3mm;height:34mm"></div>
+<div class="abs stmt" style="left:27mm;top:85mm;width:86mm">Creating an interconnected living environment where homes,
+people and shared spaces come together, while preserving the privacy and individuality of every household.</div>
 
-<!-- ================= COLLAGE: the courtyard circle and the homes around it ================= -->
-<div class="ln h" style="left:14mm;right:14mm;top:74mm"></div>
-<!-- the actual cluster plan, traced, sits behind everything -->
-<div class="sk" style="left:52.5mm;top:101mm;width:192mm;height:145mm;opacity:.28"><img src="assets/site_top_sketch.png"></div>
-<div class="ln v" style="left:148.5mm;top:76mm;height:214mm;opacity:.55"></div>
-<div class="ln h" style="left:14mm;right:14mm;top:176mm;opacity:.45"></div>
+<!-- top view -->
+<img class="abs" src="assets/site_top.jpg" style="left:196mm;top:12mm;width:87mm;height:65.7mm;object-fit:cover;filter:saturate(.75) contrast(1.05)">
+<div class="abs cap" style="left:196mm;top:79mm">cluster – top view</div>
 
-<!-- public ground: the park and the street, one continuous band -->
-<div class="ph bw" style="left:14mm;top:244mm;width:112mm;height:44mm"><img src="assets/plaza_canopy.jpg" style="object-position:50% 62%"></div>
-<div class="ph bw" style="left:126mm;top:244mm;width:157mm;height:44mm"><img src="assets/street.jpg" style="object-position:50% 58%"></div>
-<div class="tcb" style="left:14mm;top:288mm;width:269mm;height:1.6mm"></div>
-
-<svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
-  <circle cx="148.5" cy="176" r="82" fill="#F3EEE6" fill-opacity=".72" stroke="#B9573A" stroke-width=".3" stroke-dasharray="1.2 1.1"/>
-  <circle cx="148.5" cy="176" r="93" fill="none" stroke="#9C968E" stroke-width=".14"/>
+<!-- ============ HERO ============ -->
+<div class="hero" style="left:-6mm;top:116mm;width:222mm;height:208mm"><img src="assets/hero_street.png"></div>
+<img class="abs" src="assets/wc_circle.png" style="left:108mm;top:86mm;width:82mm;height:82mm;mix-blend-mode:multiply;opacity:.95">
+<svg class="abs" style="left:0;top:0;width:297mm;height:420mm" viewBox="0 0 297 420">
+  <path d="M104 92Q118 80 128 98" fill="none" stroke="#2E2D2B" stroke-width=".3" stroke-dasharray="1.2 1"/>
+  <g style="mix-blend-mode:multiply" filter="url(#paintf)"><g transform="translate(107.54,238.99) scale(2.1881,2.1881) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z"/></g><g transform="translate(82.05,236.47) scale(-1.6263,1.6263) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g><g transform="translate(127.93,234.35) scale(1.1532,1.1532) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g><g transform="translate(137.10,234.24) scale(-1.1295,1.1295) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g><g transform="translate(143.22,231.19) scale(0.4494,0.4494) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z"/></g><g transform="translate(197.26,234.88) scale(-1.2715,1.2715) translate(-5,0)" fill="#E8877C" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g></g>
+  <filter id="paintf"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="2" result="t"/>
+   <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.18" result="m"/>
+   <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
 </svg>
 
-<!-- semi-public: the shared courtyard (Scene 2) as the heart -->
-<div class="disk" style="left:84.5mm;top:112mm;width:128mm;height:128mm"><img src="assets/courtyard_overhead.jpg" style="object-position:48% 50%"></div>
+<!-- ============ SPATIAL GRADIENT ============ -->
+<div class="abs sec" style="left:226mm;top:90mm">SPATIAL<br>GRADIENT</div>
+<div class="ln h" style="left:226mm;top:103mm;width:26mm"></div>
+<div class="ln v" style="left:221mm;top:92mm;height:232mm"></div>
 
-<!-- semi-private: terracotta thresholds where each home meets the courtyard -->
-<div class="tcb" style="left:96mm;top:118mm;width:16mm;height:16mm"></div>
-<div class="tcb" style="left:187mm;top:120mm;width:13mm;height:13mm"></div>
-<div class="tcb" style="left:79mm;top:196mm;width:12mm;height:16mm"></div>
-<div class="tcb" style="left:206mm;top:203mm;width:12mm;height:16mm"></div>
+<div class="gr" style="top:108mm"><svg viewBox="0 0 120 62" class="gsk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><path d="M2 58H118" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="16" width="6" height="42" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".75"/><rect x="94" y="16" width="6" height="42" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".75"/><path d="M20 16H100" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="9" width="68" height="7" fill="url(#jaali)" stroke="#2E2D2B" stroke-width=".5"/><path d="M26 9H94" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 26V42" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M31 26V42" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M33 26V42" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M35 26V42" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M37 26V42" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><rect x="28" y="26" width="12" height="16" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M55 50H75M57 50V58M73 50V58" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(64.00,36.00) scale(0.7333,0.7333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><g transform="translate(84.00,28.00) scale(1.0000,1.0000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g></g></svg>
+  <div class="gname">PRIVATE</div><div class="gsub">(Home · rooms &amp; roof terrace)</div></div>
+<div class="gr" style="top:163mm"><svg viewBox="0 0 120 62" class="gsk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><path d="M2 58H118" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="10" width="8" height="48" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".75"/><rect x="22" y="22" width="12" height="36" fill="#BDBAB5" fill-opacity=".55" stroke="#2E2D2B" stroke-width=".6"/><path d="M14 10H44M22 18H40" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="52" width="30" height="6" fill="#BDBAB5" fill-opacity=".8" stroke="#2E2D2B" stroke-width=".7"/><g transform="translate(41.00,31.00) scale(0.7000,0.7000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><g transform="translate(61.00,31.00) scale(-0.7000,0.7000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><path d="M84 58L84 39.3" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 41.0Q80.736 32.5 73.12 25.700000000000003" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q81.96 32.5 77.2 30.799999999999997" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q84.0 32.5 84.0 24.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q86.04 32.5 90.8 29.1" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q87.468 32.5 95.56 26.72" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q79.716 32.5 69.72 34.2" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M84 41.0Q88.284 32.5 98.28 33.519999999999996" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><ellipse cx="84" cy="28.76" rx="14.28" ry="6.800000000000001" fill="#BDBAB5" fill-opacity=".35" stroke="none"/><rect x="102" y="22" width="8" height="36" fill="url(#jaali)" stroke="#2E2D2B" stroke-width=".6"/></g></svg>
+  <div class="gname">SEMI-PRIVATE</div><div class="gsub">(Threshold · door &amp; otla)</div></div>
+<div class="gr" style="top:218mm"><svg viewBox="0 0 120 62" class="gsk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><path d="M2 58H118" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="18" width="7" height="40" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".75"/><rect x="109" y="18" width="7" height="40" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".75"/><path d="M58 58L58 32.7" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35.0Q53.584 23.5 43.28 14.300000000000004" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q55.24 23.5 48.8 21.199999999999996" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q58.0 23.5 58.0 12.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q60.76 23.5 67.2 18.9" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q62.692 23.5 73.64 15.68" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q52.204 23.5 38.68 25.800000000000004" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M58 35.0Q63.796 23.5 77.32 24.880000000000003" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><ellipse cx="58" cy="18.439999999999998" rx="19.32" ry="9.200000000000001" fill="#BDBAB5" fill-opacity=".35" stroke="none"/><path d="M24 51H44M27 51V58M41 51V58M72 51H92M75 51V58M89 51V58" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29.00,32.00) scale(0.6333,0.6333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><g transform="translate(40.00,32.00) scale(0.6333,0.6333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><g transform="translate(87.00,32.00) scale(-0.6333,0.6333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><path d="M95 58 100 34 105 58M100 34V48M97 48H103" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><g transform="translate(18.00,32.00) scale(0.8667,0.8667) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g></g></svg>
+  <div class="gname">SEMI-PUBLIC</div><div class="gsub">(Shared courtyard)</div></div>
+<div class="gr" style="top:273mm"><svg viewBox="0 0 120 62" class="gsk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><path d="M2 58H118" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="56" y="22" width="56" height="10" fill="url(#awning)" stroke="#2E2D2B" stroke-width=".7"/><path d="M56 32 58 58M110 32 108 58M62 44H104V58" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 58V12M14 12Q14 8 18 8Q21 8 21 11M21 11V14M18.5 14H23.5" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(30.00,27.00) scale(1.0333,1.0333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z"/></g><g transform="translate(43.00,28.00) scale(1.0000,1.0000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g><g transform="translate(74.00,28.00) scale(-1.0000,1.0000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z"/></g><g transform="translate(92.00,29.00) scale(0.9667,0.9667) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g></g></svg>
+  <div class="gname">PUBLIC</div><div class="gsub">(Street · market)</div></div>
 
-<!-- private: the homes, each a distinct frame -->
-<div class="ph home" style="left:24mm;top:82mm;width:80mm;height:46mm"><img src="assets/roof_terrace.jpg" style="object-position:30% 55%"></div>
-<div class="ph home" style="left:196mm;top:84mm;width:78mm;height:44mm"><img src="assets/p3.jpg" style="object-position:50% 40%"></div>
-<div class="ph home" style="left:18mm;top:154mm;width:64mm;height:50mm"><img src="assets/jaali_parapet.jpg" style="object-position:40% 50%"></div>
-<div class="ph home" style="left:214mm;top:150mm;width:56mm;height:66mm"><img src="assets/threshold.jpg" style="object-position:50% 40%"></div>
-
-<!-- the courtyard's own fountain, cut from the render, on the public ground -->
-<img class="abs" src="assets/cut/fountain.png" style="left:137.5mm;top:226mm;height:52mm;filter:saturate(.6) sepia(.15) drop-shadow(0 .8mm 1mm rgba(0,0,0,.25))">
-
-<!-- leaders + tags -->
-<svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
-  <polyline points="24,134 70,134 78,120" fill="none" stroke="#2A2826" stroke-width=".18"/><circle cx="78" cy="120" r=".9" fill="#2A2826"/>
-  <polyline points="270,222 230,222 212,213" fill="none" stroke="#2A2826" stroke-width=".18"/><circle cx="212" cy="213" r=".9" fill="#2A2826"/>
-  <polyline points="30,226 80,226 100,214" fill="none" stroke="#2A2826" stroke-width=".18"/><circle cx="100" cy="214" r=".9" fill="#2A2826"/>
-</svg>
-<div class="tag" style="left:24mm;top:135.5mm;text-align:left;"><b><span class="num">1</span>PRIVATE &nbsp;·&nbsp; THE HOME</b><i>Roof terraces, jaali parapets and recessed windows keep family life private.</i></div>
-<div class="tag" style="left:222mm;top:223.5mm;text-align:left;"><b><span class="num">2</span>SEMI-PRIVATE</b><i>Thresholds: doors, steps and otla where neighbours meet on the family’s terms.</i></div>
-<div class="tag" style="left:18mm;top:227.5mm;text-align:left;"><b><span class="num">3</span>SEMI-PUBLIC</b><i>The shared courtyard: benches, tree, swings.</i></div>
-<div class="tcb" style="left:226mm;top:248mm;width:53mm;height:15mm"></div>
-<div class="tag" style="left:228.5mm;top:250.3mm;text-align:left;color:#fff;"><b><span class="num">4</span>PUBLIC</b><i>Pedestrian street and plaza.</i></div>
-
-<!-- ================= SPATIAL HIERARCHY ================= -->
-<div class="sh" style="left:14mm;top:294mm"><span class="n">02</span><span class="t">SPATIAL HIERARCHY</span>
-  <span class="s">The same four layers, on the actual cluster plan and in axonometric.</span></div>
-<div class="site" style="left:14mm;top:302mm;width:60mm;height:45.3mm"><img src="assets/site_top.jpg"><div class="mk" style="left:16%;top:24%">1</div><div class="mk" style="left:54%;top:37.5%">2</div><div class="mk" style="left:41%;top:41%">3</div><div class="mk" style="left:93%;top:56%">4</div></div>
-
-  <div class="lvl" style="left:80mm">
-    <svg viewBox="0 0 44 31" class="axo"><polygon points="22.00,0.89 49.38,16.70 22.00,32.51 -5.38,16.70" fill="none" fill-opacity="1" stroke="#9C968E" stroke-width="0.18" stroke-dasharray=".6 .5" stroke-linejoin="round"/><polygon points="29.95,9.56 34.37,12.11 14.05,23.84 9.63,21.29" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="14.05,9.56 34.37,21.29 29.95,23.84 9.63,12.11" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="15.37,10.32 22.00,14.15 22.00,7.52 15.37,3.69" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,10.32 22.00,14.15 22.00,7.52 28.63,3.69" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,-0.13 28.63,3.69 22.00,7.52 15.37,3.69" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="26.42,16.70 33.04,20.52 33.04,13.89 26.42,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="39.67,16.70 33.04,20.52 33.04,13.89 39.67,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="33.04,6.25 39.67,10.07 33.04,13.89 26.42,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="4.33,16.70 10.96,20.52 10.96,13.89 4.33,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="17.58,16.70 10.96,20.52 10.96,13.89 17.58,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="10.96,6.25 17.58,10.07 10.96,13.89 4.33,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="15.37,23.07 22.00,26.90 22.00,20.27 15.37,16.45" fill="#B9573A" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="28.63,23.07 22.00,26.90 22.00,20.27 28.63,16.45" fill="#8F3F27" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="22.00,12.62 28.63,16.45 22.00,20.27 15.37,16.45" fill="#D07A58" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><line x1="22.44" y1="23.07" x2="22.44" y2="20.65" stroke="#F3EEE6" stroke-width=".35" stroke-linecap="round"/><circle cx="22.44" cy="20.30" r=".32" fill="#F3EEE6"/></svg>
-    <div class="lvl-name"><span class="num">1</span>PRIVATE</div>
-    <div class="lvl-txt">Individual homes, family life and personal privacy.</div>
-  </div>
-  <div class="lvl" style="left:131mm">
-    <svg viewBox="0 0 44 31" class="axo"><polygon points="22.00,0.89 49.38,16.70 22.00,32.51 -5.38,16.70" fill="none" fill-opacity="1" stroke="#9C968E" stroke-width="0.18" stroke-dasharray=".6 .5" stroke-linejoin="round"/><polygon points="29.95,9.56 34.37,12.11 14.05,23.84 9.63,21.29" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="14.05,9.56 34.37,21.29 29.95,23.84 9.63,12.11" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="15.37,10.32 22.00,14.15 22.00,7.52 15.37,3.69" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,10.32 22.00,14.15 22.00,7.52 28.63,3.69" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,-0.13 28.63,3.69 22.00,7.52 15.37,3.69" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="24.21,12.88 25.86,13.83 25.86,13.27 24.21,12.31" fill="#B9573A" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="28.07,12.56 25.86,13.83 25.86,13.27 28.07,12.00" fill="#8F3F27" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="26.42,11.04 28.07,12.00 25.86,13.27 24.21,12.31" fill="#D07A58" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="25.75,11.42 24.87,11.93 24.87,8.79 25.75,8.28" fill="#2A2826" fill-opacity="1" stroke="#2A2826" stroke-width="0.1" stroke-linejoin="round"/><polygon points="15.93,12.56 18.14,13.83 18.14,13.27 15.93,12.00" fill="#B9573A" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="19.79,12.88 18.14,13.83 18.14,13.27 19.79,12.31" fill="#8F3F27" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="17.58,11.04 19.79,12.31 18.14,13.27 15.93,12.00" fill="#D07A58" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="18.25,11.42 19.13,11.93 19.13,8.79 18.25,8.28" fill="#2A2826" fill-opacity="1" stroke="#2A2826" stroke-width="0.1" stroke-linejoin="round"/><polygon points="26.42,16.70 33.04,20.52 33.04,13.89 26.42,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="39.67,16.70 33.04,20.52 33.04,13.89 39.67,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="33.04,6.25 39.67,10.07 33.04,13.89 26.42,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="26.97,18.93 29.18,20.21 29.18,19.65 26.97,18.37" fill="#B9573A" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="30.83,19.25 29.18,20.21 29.18,19.65 30.83,18.69" fill="#8F3F27" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="28.63,17.41 30.83,18.69 29.18,19.65 26.97,18.37" fill="#D07A58" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="29.29,17.80 30.17,18.31 30.17,15.17 29.29,14.66" fill="#2A2826" fill-opacity="1" stroke="#2A2826" stroke-width="0.1" stroke-linejoin="round"/><polygon points="4.33,16.70 10.96,20.52 10.96,13.89 4.33,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="17.58,16.70 10.96,20.52 10.96,13.89 17.58,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="10.96,6.25 17.58,10.07 10.96,13.89 4.33,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="13.17,19.25 14.82,20.21 14.82,19.65 13.17,18.69" fill="#B9573A" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="17.03,18.93 14.82,20.21 14.82,19.65 17.03,18.37" fill="#8F3F27" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="15.37,17.41 17.03,18.37 14.82,19.65 13.17,18.69" fill="#D07A58" fill-opacity="1" stroke="#2A2826" stroke-width="0.18" stroke-linejoin="round"/><polygon points="14.71,17.80 13.83,18.31 13.83,15.17 14.71,14.66" fill="#2A2826" fill-opacity="1" stroke="#2A2826" stroke-width="0.1" stroke-linejoin="round"/><polygon points="15.37,23.07 22.00,26.90 22.00,20.27 15.37,16.45" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,23.07 22.00,26.90 22.00,20.27 28.63,16.45" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,12.62 28.63,16.45 22.00,20.27 15.37,16.45" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><line x1="27.52" y1="13.77" x2="27.52" y2="11.34" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="27.52" cy="10.99" r=".32" fill="#2A2826"/><line x1="16.04" y1="13.77" x2="16.04" y2="11.35" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="16.04" cy="11.00" r=".32" fill="#2A2826"/></svg>
-    <div class="lvl-name"><span class="num">2</span>SEMI-PRIVATE</div>
-    <div class="lvl-txt">House entrances, thresholds and controlled neighbour interaction.</div>
-  </div>
-  <div class="lvl" style="left:182mm">
-    <svg viewBox="0 0 44 31" class="axo"><polygon points="22.00,0.89 49.38,16.70 22.00,32.51 -5.38,16.70" fill="none" fill-opacity="1" stroke="#9C968E" stroke-width="0.18" stroke-dasharray=".6 .5" stroke-linejoin="round"/><polygon points="29.95,9.56 34.37,12.11 14.05,23.84 9.63,21.29" fill="#B9573A" fill-opacity="0.9" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="14.05,9.56 34.37,21.29 29.95,23.84 9.63,12.11" fill="#B9573A" fill-opacity="0.9" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="15.37,10.32 22.00,14.15 22.00,7.52 15.37,3.69" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,10.32 22.00,14.15 22.00,7.52 28.63,3.69" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,-0.13 28.63,3.69 22.00,7.52 15.37,3.69" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="26.42,16.70 33.04,20.52 33.04,13.89 26.42,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="39.67,16.70 33.04,20.52 33.04,13.89 39.67,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="33.04,6.25 39.67,10.07 33.04,13.89 26.42,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="4.33,16.70 10.96,20.52 10.96,13.89 4.33,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="17.58,16.70 10.96,20.52 10.96,13.89 17.58,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="10.96,6.25 17.58,10.07 10.96,13.89 4.33,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><line x1="22.00" y1="16.70" x2="22.00" y2="7.52" stroke="#2A2826" stroke-width=".25"/><circle cx="22.00" cy="7.52" r="2.81" fill="#8E9A78" fill-opacity=".55" stroke="#2A2826" stroke-width=".18"/><line x1="25.09" y1="13.89" x2="25.09" y2="11.47" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="25.09" cy="11.12" r=".32" fill="#2A2826"/><line x1="18.91" y1="13.89" x2="18.91" y2="11.47" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="18.91" cy="11.12" r=".32" fill="#2A2826"/><polygon points="15.37,23.07 22.00,26.90 22.00,20.27 15.37,16.45" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,23.07 22.00,26.90 22.00,20.27 28.63,16.45" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,12.62 28.63,16.45 22.00,20.27 15.37,16.45" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/></svg>
-    <div class="lvl-name"><span class="num">3</span>SEMI-PUBLIC</div>
-    <div class="lvl-txt">Shared courtyards, seating, gathering and community activities.</div>
-  </div>
-  <div class="lvl" style="left:233mm">
-    <svg viewBox="0 0 44 31" class="axo"><polygon points="22.00,0.89 49.38,16.70 22.00,32.51 -5.38,16.70" fill="#B9573A" fill-opacity="0.85" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="22.00,4.97 42.32,16.70 22.00,28.43 1.68,16.70" fill="#F3EEE6" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="29.95,9.56 34.37,12.11 14.05,23.84 9.63,21.29" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="14.05,9.56 34.37,21.29 29.95,23.84 9.63,12.11" fill="#E9DFD1" fill-opacity="1" stroke="none" stroke-width="0.18" stroke-linejoin="round"/><polygon points="15.37,10.32 22.00,14.15 22.00,7.52 15.37,3.69" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,10.32 22.00,14.15 22.00,7.52 28.63,3.69" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,-0.13 28.63,3.69 22.00,7.52 15.37,3.69" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="26.42,16.70 33.04,20.52 33.04,13.89 26.42,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="39.67,16.70 33.04,20.52 33.04,13.89 39.67,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="33.04,6.25 39.67,10.07 33.04,13.89 26.42,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="4.33,16.70 10.96,20.52 10.96,13.89 4.33,10.07" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="17.58,16.70 10.96,20.52 10.96,13.89 17.58,10.07" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="10.96,6.25 17.58,10.07 10.96,13.89 4.33,10.07" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="15.37,23.07 22.00,26.90 22.00,20.27 15.37,16.45" fill="#F3EEE6" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="28.63,23.07 22.00,26.90 22.00,20.27 28.63,16.45" fill="#E7E0D5" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><polygon points="22.00,12.62 28.63,16.45 22.00,20.27 15.37,16.45" fill="#FBF8F3" fill-opacity="1" stroke="#9C968E" stroke-width="0.16" stroke-linejoin="round"/><line x1="33.26" y1="23.71" x2="33.26" y2="21.29" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="33.26" cy="20.94" r=".32" fill="#2A2826"/><line x1="10.74" y1="23.71" x2="10.74" y2="21.29" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="10.74" cy="20.94" r=".32" fill="#2A2826"/><line x1="23.55" y1="29.32" x2="23.55" y2="26.90" stroke="#2A2826" stroke-width=".35" stroke-linecap="round"/><circle cx="23.55" cy="26.55" r=".32" fill="#2A2826"/></svg>
-    <div class="lvl-name"><span class="num">4</span>PUBLIC</div>
-    <div class="lvl-txt">Pedestrian streets, market and wider neighbourhood interaction.</div>
-  </div>
-
-<!-- ================= PRINCIPLES ================= -->
-<div class="ln h" style="left:14mm;right:14mm;top:351mm"></div>
-<div class="sh" style="left:14mm;top:354mm"><span class="n">03</span><span class="t">KEY ARCHITECTURAL PRINCIPLES</span></div>
-
-  <div class="pr" style="left:14.0mm">
-    <div class="pr-img"><img src="assets/p1.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7.2 10.3 10.6M17.7 7.2 13.7 10.6M6.3 16.8 10.3 13.4M17.7 16.8 13.7 13.4"/></g></svg></div>
-    <div class="pr-name"><span>01</span>SOCIAL CONNECTION</div>
-    <div class="pr-cap">Benches face each other; the plaza invites neighbours to stay.</div>
-  </div>
-  <div class="pr" style="left:59.4mm">
-    <div class="pr-img"><img src="assets/p2.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16"/><path d="M4 12 12 4 20 12 12 20Z"/><path d="M8 8 16 16M16 8 8 16" stroke-width=".8"/></g></svg></div>
-    <div class="pr-name"><span>02</span>PRIVACY &amp; INDIVIDUALITY</div>
-    <div class="pr-cap">Jaali screens and recessed openings filter every gaze.</div>
-  </div>
-  <div class="pr" style="left:104.8mm">
-    <div class="pr-img"><img src="assets/p3.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="7" height="7"/><rect x="11" y="13" width="7" height="7"/><rect x="4" y="6" width="7" height="7"/><rect x="11" y="6" width="7" height="7" stroke-dasharray="1.6 1.3"/><path d="M20.5 3.5v5M18 6h5" stroke-width="1.1"/></g></svg></div>
-    <div class="pr-name"><span>03</span>INCREMENTAL GROWTH</div>
-    <div class="pr-cap">Open roofs and stair cores leave room for the next storey.</div>
-  </div>
-  <div class="pr" style="left:150.2mm">
-    <div class="pr-img"><img src="assets/p4.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M5 9h14" stroke-width=".9"/><path d="M8.5 12h7" stroke-width=".9"/></g></svg></div>
-    <div class="pr-name"><span>04</span>PRODUCTIVE LIVING</div>
-    <div class="pr-cap">The roof terrace hosts work, drying, rest and sleep.</div>
-  </div>
-  <div class="pr" style="left:195.6mm">
-    <div class="pr-img"><img src="assets/p5.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v6"/><path d="M3 20h18"/><path d="M3.5 16h4M16.5 16h4" stroke-width="1.6"/></g></svg></div>
-    <div class="pr-name"><span>05</span>COMMUNITY &amp; NATURE</div>
-    <div class="pr-cap">Trees, lawns and play spaces at the heart of the cluster.</div>
-  </div>
-  <div class="pr" style="left:241.0mm">
-    <div class="pr-img"><img src="assets/p6.jpg" style="object-position:50% 50%"></div>
-    <div class="pr-ico"><svg viewBox="0 0 24 24" class="ico"><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16"/><rect x="7" y="7.5" width="10" height="9"/><rect x="10" y="10" width="4" height="4"/><path d="M2.5 4 10 10M21.5 4 14 10M2.5 20 10 14M21.5 20 14 14" stroke-width=".7"/></g></svg></div>
-    <div class="pr-name"><span>06</span>SPATIAL CONTINUITY</div>
-    <div class="pr-cap">Street, courtyard, threshold, home: one unbroken sequence.</div>
-  </div>
-
-<div class="ln h" style="left:14mm;right:14mm;top:407.5mm"></div>
-<div class="foot"><span>Connection without losing privacy</span><span>Images: project D5 renders &nbsp;·&nbsp; plan sketch traced from the model</span><span>A3 &nbsp;·&nbsp; 01</span></div>
+<!-- ============ KEY CONCEPTS ============ -->
+<div class="abs sec" style="left:16mm;top:336mm">KEY CONCEPTS</div>
+<div class="ln h" style="left:14mm;top:345mm;width:269mm;opacity:.7"></div>
+<div class="cc" style="left:14.0mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><rect x="10" y="38" width="70" height="5" fill="#BDBAB5" stroke="#2E2D2B" stroke-width=".7"/><g transform="translate(20.00,16.00) scale(0.7333,0.7333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><g transform="translate(45.00,8.00) scale(1.0000,1.0000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z"/></g><g transform="translate(70.00,16.00) scale(-0.7333,0.7333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g><path d="M30 14Q45 4 60 14" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round" stroke-dasharray="1.6 1.4"/></g></svg><div class="cname">SOCIAL<br>CONNECTION</div></div><div class="ln v" style="left:58.8mm;top:354mm;height:44mm"></div><div class="cc" style="left:58.8mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><rect x="22" y="6" width="46" height="38" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round" stroke-dasharray="2 1.6"/><rect x="32" y="14" width="26" height="22" fill="url(#jaali)" stroke="#2E2D2B" stroke-width=".8"/></g></svg><div class="cname">PRIVACY &amp;<br>INDIVIDUALITY</div></div><div class="ln v" style="left:103.6mm;top:354mm;height:44mm"></div><div class="cc" style="left:103.6mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><rect x="14" y="26" width="16" height="18" fill="url(#hatch)" stroke="#2E2D2B" stroke-width=".7"/><rect x="36" y="12" width="30" height="32" fill="#8C8985" fill-opacity=".8" stroke="#2E2D2B" stroke-width=".7"/><rect x="36" y="2" width="30" height="10" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round" stroke-dasharray="1.6 1.4"/><path d="M12 20 72 2M68 1.5 72 2 70 5.5" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/></g></svg><div class="cname">INCREMENTAL<br>GROWTH</div></div><div class="ln v" style="left:148.39999999999998mm;top:354mm;height:44mm"></div><div class="cc" style="left:148.39999999999998mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><rect x="18" y="12" width="52" height="32" fill="#BDBAB5" fill-opacity=".5" stroke="#2E2D2B" stroke-width=".7"/><rect x="22" y="30" width="20" height="14" fill="#8C8985" stroke="#2E2D2B" stroke-width=".6"/><rect x="20" y="26" width="24" height="4" fill="url(#awning)" stroke="#2E2D2B" stroke-width=".5"/><rect x="52" y="18" width="12" height="12" fill="url(#jaali)" stroke="#2E2D2B" stroke-width=".5"/><path d="M40 8H58M42 8V12M56 8V12" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="34" width="7" height="10" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/></g></svg><div class="cname">PRODUCTIVE<br>LIVING</div></div><div class="ln v" style="left:193.2mm;top:354mm;height:44mm"></div><div class="cc" style="left:193.2mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><rect x="10" y="42" width="70" height="3" fill="#BDBAB5" stroke="none"/><path d="M36 42L36 20.0" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 22.0Q32.16 12.0 23.2 4.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q33.6 12.0 28.0 10.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q36.0 12.0 36.0 2.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q38.4 12.0 44.0 8.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q40.08 12.0 49.6 5.199999999999996" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q30.96 12.0 19.2 14.0" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><path d="M36 22.0Q41.04 12.0 52.8 13.200000000000003" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><ellipse cx="36" cy="7.600000000000001" rx="16.8" ry="8.0" fill="#BDBAB5" fill-opacity=".35" stroke="none"/><path d="M50 36H66M52 36V42M64 36V42" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(57.00,17.00) scale(0.6333,0.6333) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.3"/><path d="M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z"/></g></g></svg><div class="cname">COMMUNITY<br>&amp; NATURE</div></div><div class="ln v" style="left:238.0mm;top:354mm;height:44mm"></div><div class="cc" style="left:238.0mm"><svg viewBox="0 0 90 48" class="csk"><defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="#2E2D2B" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="#2E2D2B" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="#8C8985"/></pattern>
+</defs><g filter="url(#rough)"><path d="M10 44H26V36H42V28H58V20H74" fill="none" stroke="#2E2D2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 32 24 26M21 25 24 26 22 29M44 16 70 4M66 3.6 70 4 68 7.5" fill="none" stroke="#2E2D2B" stroke-width=".45" stroke-linecap="round"/><g transform="translate(18.00,29.00) scale(0.5000,0.5000) translate(-5,0)" fill="#8C8985" fill-opacity="1"><circle cx="5" cy="3.1" r="2.35"/><path d="M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z"/></g></g></svg><div class="cname">SPATIAL<br>CONTINUITY</div></div>
+<div class="abs cap" style="left:14mm;top:409mm">Hero: project D5 render, Scene 5 street · Top view: project cluster model · Figures for scale</div>
 </body></html>

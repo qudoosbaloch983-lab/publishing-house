@@ -1,324 +1,245 @@
-"""Builds manifesto.html: an A3 portrait concept-manifesto sheet composed only from
-the project's own D5 views (assets/). Everything is absolutely positioned in mm so
-the layout can be edited by changing numbers in this file or the HTML directly."""
-import math
+"""v3 — hand-drawn editorial manifesto (after the user's second reference).
+Hero = the project's Scene 5 street (assets/hero_street.png, see make_hero.py),
+top view = the project's cluster top view. Sketches are drawn here as SVG with a
+pen-wobble filter. Everything is placed in mm; edit numbers below and rebuild."""
 
-TC = '#B9573A'      # terracotta
-TC2 = '#D98B6A'     # light terracotta
-SAND = '#D8C6AC'
-BROWN = '#6E5240'
-CH = '#2A2826'      # charcoal
-LINE = '#9C968E'
-BG = '#F3EEE6'
+INK = '#2E2D2B'
+GREY = '#8C8985'
+WASH = '#BDBAB5'
+SAL = '#E8877C'      # salmon figures / circle
+PAPER = '#E9E8E6'
 
-# ---------------------------------------------------------------- axonometric helpers
-C30, S30 = math.cos(math.radians(30)), 0.5
-
-
-def P(x, y, z, k, ox, oy):
-    return (ox + (x - y) * C30 * k, oy + (x + y) * S30 * k - z * k)
+# ------------------------------------------------------------------ people
+STAND = ('M3.3 6.4Q5 5.8 6.7 6.4L8.1 7.2 8.7 15.3 7.6 15.5 7.1 9.8 7 16.4 6.7 29.6H5.3L5.05 18.4H4.95L4.7 29.6H3.3L3 16.4 2.9 9.8 2.4 15.5 1.3 15.3 1.9 7.2Z', 2.35)
+WALK = ('M3.4 6.4Q5 5.8 6.6 6.4L7.9 7.4 9.3 14.6 8.2 15 6.9 10 6.9 16.2 8.9 29.4 7.6 29.8 5.1 19.4 3.5 29.8H2.2L3.1 16.2 3.1 10 2.1 15 1 14.6 2.1 7.4Z', 2.35)
+SIT = ('M3.2 6.4Q5 5.8 6.4 6.6L7.4 15.6 13 16 13.6 25.4H12.2L11.6 18.6 5.4 18.4Q3.4 18 3.2 15.4L2.8 9.6Z', 2.3)
 
 
-def poly(pts, fill, stroke=CH, sw=0.18, op=1, dash=None):
-    d = ' '.join(f'{a:.2f},{b:.2f}' for a, b in pts)
-    da = f' stroke-dasharray="{dash}"' if dash else ''
-    return f'<polygon points="{d}" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"{da} stroke-linejoin="round"/>'
+def fig(kind, x, base, h, fill, op=1, flip=False):
+    """Figure with feet at (x, base), height h (in the parent's units)."""
+    d, hr = {'stand': STAND, 'walk': WALK, 'sit': SIT}[kind]
+    k = h / 30
+    sx = -k if flip else k
+    return (f'<g transform="translate({x:.2f},{base - h:.2f}) scale({sx:.4f},{k:.4f}) translate(-5,0)" fill="{fill}" fill-opacity="{op}">'
+            f'<circle cx="5" cy="3.1" r="{hr}"/><path d="{d[0] if isinstance(d, tuple) else d}"/></g>')
 
 
-def box(x, y, w, d, h, k, ox, oy, mode='ghost'):
-    pp = lambda a, b, c: P(a, b, c, k, ox, oy)
-    top = [pp(x, y, h), pp(x + w, y, h), pp(x + w, y + d, h), pp(x, y + d, h)]
-    left = [pp(x, y + d, 0), pp(x + w, y + d, 0), pp(x + w, y + d, h), pp(x, y + d, h)]
-    right = [pp(x + w, y, 0), pp(x + w, y + d, 0), pp(x + w, y + d, h), pp(x + w, y, h)]
-    if mode == 'solid':
-        cols = ('#D07A58', TC, '#8F3F27')
-        return poly(left, cols[1]) + poly(right, cols[2]) + poly(top, cols[0])
-    if mode == 'sand':
-        return poly(left, '#CDB89B') + poly(right, '#B9A283') + poly(top, '#E6D8C3')
-    return poly(left, BG, LINE, .16) + poly(right, '#E7E0D5', LINE, .16) + poly(top, '#FBF8F3', LINE, .16)
+# ------------------------------------------------------------------ sketch defs
+DEFS = f'''<defs>
+ <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+ <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="2.2" stroke="{INK}" stroke-width=".35"/></pattern>
+ <pattern id="jaali" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M1.5 0 3 1.5 1.5 3 0 1.5Z" fill="none" stroke="{INK}" stroke-width=".3"/></pattern>
+ <pattern id="awning" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+  <rect width="2" height="10" fill="{GREY}"/></pattern>
+</defs>'''
+
+L = f'fill="none" stroke="{INK}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"'
+T = f'fill="none" stroke="{INK}" stroke-width=".45" stroke-linecap="round"'
 
 
-def ground(x, y, w, d, k, ox, oy, fill, op=1, stroke=None, dash=None, z=0):
-    pp = lambda a, b: P(a, b, z, k, ox, oy)
-    return poly([pp(x, y), pp(x + w, y), pp(x + w, y + d), pp(x, y + d)], fill,
-                stroke or 'none', .18, op, dash)
+def tree_sk(x, base, h):
+    # trunk + branching canopy lines, like the reference's line trees
+    s = f'<path d="M{x} {base}L{x} {base - h * .55}" {L}/>'
+    br = [(-.32, -.95), (-.2, -.8), (.0, -1.0), (.2, -.85), (.34, -.92), (-.42, -.7), (.42, -.72)]
+    for dx, dy in br:
+        s += f'<path d="M{x} {base - h * .5}Q{x + dx * h * .3} {base - h * .75} {x + dx * h} {base + dy * h}" {T}/>'
+    s += f'<ellipse cx="{x}" cy="{base - h * .86}" rx="{h * .42}" ry="{h * .2}" fill="{WASH}" fill-opacity=".35" stroke="none"/>'
+    return s
 
 
-def tree(x, y, k, ox, oy, r=1.1, h=1.6):
-    bx, by = P(x, y, 0, k, ox, oy)
-    tx, ty = P(x, y, h, k, ox, oy)
-    return (f'<line x1="{bx:.2f}" y1="{by:.2f}" x2="{tx:.2f}" y2="{ty:.2f}" stroke="{CH}" stroke-width=".25"/>'
-            f'<circle cx="{tx:.2f}" cy="{ty:.2f}" r="{r * k:.2f}" fill="#8E9A78" fill-opacity=".55" stroke="{CH}" stroke-width=".18"/>')
+def gradient_sketch(n):
+    g = []
+    G = 58   # ground line y
+    g.append(f'<path d="M2 {G}H118" {L}/>')
+    if n == 1:   # PRIVATE — the home: grilled window, room, roof terrace with jaali parapet
+        g.append(f'<rect x="20" y="16" width="6" height="42" fill="url(#hatch)" stroke="{INK}" stroke-width=".75"/>')
+        g.append(f'<rect x="94" y="16" width="6" height="42" fill="url(#hatch)" stroke="{INK}" stroke-width=".75"/>')
+        g.append(f'<path d="M20 16H100" {L}/><rect x="26" y="9" width="68" height="7" fill="url(#jaali)" stroke="{INK}" stroke-width=".5"/>')
+        g.append(f'<path d="M26 9H94" {L}/>')
+        for xx in range(29, 39, 2):
+            g.append(f'<path d="M{xx} 26V42" {T}/>')
+        g.append(f'<rect x="28" y="26" width="12" height="16" {T}/>')
+        g.append(f'<path d="M55 50H75M57 50V58M73 50V58" {L}/>')   # charpai / table
+        g.append(fig('sit', 64, G, 22, GREY))
+        g.append(fig('stand', 84, G, 30, GREY))
+    elif n == 2:  # SEMI-PRIVATE — threshold / otla
+        g.append(f'<rect x="14" y="10" width="8" height="48" fill="url(#hatch)" stroke="{INK}" stroke-width=".75"/>')
+        g.append(f'<rect x="22" y="22" width="12" height="36" fill="{WASH}" fill-opacity=".55" stroke="{INK}" stroke-width=".6"/>')
+        g.append(f'<path d="M14 10H44M22 18H40" {L}/>')
+        g.append(f'<rect x="34" y="52" width="30" height="6" fill="{WASH}" fill-opacity=".8" stroke="{INK}" stroke-width=".7"/>')
+        g.append(fig('sit', 41, 52, 21, GREY))
+        g.append(fig('sit', 61, 52, 21, GREY, flip=True))
+        g.append(tree_sk(84, G, 34))
+        g.append(f'<rect x="102" y="22" width="8" height="36" fill="url(#jaali)" stroke="{INK}" stroke-width=".6"/>')
+    elif n == 3:  # SEMI-PUBLIC — shared courtyard: tree, benches, swing
+        g.append(f'<rect x="4" y="18" width="7" height="40" fill="url(#hatch)" stroke="{INK}" stroke-width=".75"/>')
+        g.append(f'<rect x="109" y="18" width="7" height="40" fill="url(#hatch)" stroke="{INK}" stroke-width=".75"/>')
+        g.append(tree_sk(58, G, 46))
+        g.append(f'<path d="M24 51H44M27 51V58M41 51V58M72 51H92M75 51V58M89 51V58" {L}/>')
+        g.append(fig('sit', 29, 51, 19, GREY)); g.append(fig('sit', 40, 51, 19, GREY))
+        g.append(fig('sit', 87, 51, 19, GREY, flip=True))
+        g.append(f'<path d="M95 58 100 34 105 58M100 34V48M97 48H103" {T}/>')
+        g.append(fig('stand', 18, G, 26, GREY))
+    else:         # PUBLIC — street / market: awning stall, lamp, walking people
+        g.append(f'<rect x="56" y="22" width="56" height="10" fill="url(#awning)" stroke="{INK}" stroke-width=".7"/>')
+        g.append(f'<path d="M56 32 58 58M110 32 108 58M62 44H104V58" {L}/>')
+        g.append(f'<path d="M14 58V12M14 12Q14 8 18 8Q21 8 21 11M21 11V14M18.5 14H23.5" {L}/>')
+        g.append(fig('walk', 30, G, 31, GREY)); g.append(fig('stand', 43, G, 30, GREY))
+        g.append(fig('walk', 74, G, 30, GREY, flip=True)); g.append(fig('stand', 92, G, 29, GREY))
+    return f'<svg viewBox="0 0 120 62" class="gsk">{DEFS}<g filter="url(#rough)">{"".join(g)}</g></svg>'
 
 
-def person(x, y, k, ox, oy, col=CH):
-    bx, by = P(x, y, 0, k, ox, oy)
-    h = 0.95 * k
-    return (f'<line x1="{bx:.2f}" y1="{by:.2f}" x2="{bx:.2f}" y2="{by - h:.2f}" stroke="{col}" stroke-width=".35" stroke-linecap="round"/>'
-            f'<circle cx="{bx:.2f}" cy="{by - h - .35:.2f}" r=".32" fill="{col}"/>')
+def concept_sketch(n):
+    g = []
+    if n == 1:   # social connection — benches facing, people meeting
+        g.append(f'<rect x="10" y="38" width="70" height="5" fill="{WASH}" stroke="{INK}" stroke-width=".7"/>')
+        g.append(fig('sit', 20, 38, 22, GREY)); g.append(fig('stand', 45, 38, 30, GREY)); g.append(fig('sit', 70, 38, 22, GREY, flip=True))
+        g.append(f'<path d="M30 14Q45 4 60 14" {T} stroke-dasharray="1.6 1.4"/>')
+    elif n == 2:  # privacy & individuality — jaali square in a dashed boundary
+        g.append(f'<rect x="22" y="6" width="46" height="38" {T} stroke-dasharray="2 1.6"/>')
+        g.append(f'<rect x="32" y="14" width="26" height="22" fill="url(#jaali)" stroke="{INK}" stroke-width=".8"/>')
+    elif n == 3:  # incremental growth — small unit, bigger unit, arrow
+        g.append(f'<rect x="14" y="26" width="16" height="18" fill="url(#hatch)" stroke="{INK}" stroke-width=".7"/>')
+        g.append(f'<rect x="36" y="12" width="30" height="32" fill="{GREY}" fill-opacity=".8" stroke="{INK}" stroke-width=".7"/>')
+        g.append(f'<rect x="36" y="2" width="30" height="10" {T} stroke-dasharray="1.6 1.4"/>')
+        g.append(f'<path d="M12 20 72 2M68 1.5 72 2 70 5.5" {T}/>')
+    elif n == 4:  # productive living — house with shop front and roof charpai
+        g.append(f'<rect x="18" y="12" width="52" height="32" fill="{WASH}" fill-opacity=".5" stroke="{INK}" stroke-width=".7"/>')
+        g.append(f'<rect x="22" y="30" width="20" height="14" fill="{GREY}" stroke="{INK}" stroke-width=".6"/>')
+        g.append(f'<rect x="20" y="26" width="24" height="4" fill="url(#awning)" stroke="{INK}" stroke-width=".5"/>')
+        g.append(f'<rect x="52" y="18" width="12" height="12" fill="url(#jaali)" stroke="{INK}" stroke-width=".5"/>')
+        g.append(f'<path d="M40 8H58M42 8V12M56 8V12" {L}/>')
+        g.append(f'<rect x="51" y="34" width="7" height="10" {T}/>')
+    elif n == 5:  # community & nature — tree, bench, person
+        g.append(f'<rect x="10" y="42" width="70" height="3" fill="{WASH}" stroke="none"/>')
+        g.append(tree_sk(36, 42, 40))
+        g.append(f'<path d="M50 36H66M52 36V42M64 36V42" {L}/>')
+        g.append(fig('sit', 57, 36, 19, GREY))
+    else:         # spatial continuity — street > courtyard > threshold > home steps
+        g.append(f'<path d="M10 44H26V36H42V28H58V20H74" {L}/>')
+        g.append(f'<path d="M12 32 24 26M21 25 24 26 22 29M44 16 70 4M66 3.6 70 4 68 7.5" {T}/>')
+        g.append(fig('walk', 18, 44, 15, GREY))
+    return f'<svg viewBox="0 0 90 48" class="csk">{DEFS}<g filter="url(#rough)">{"".join(g)}</g></svg>'
 
 
-BLOCKS = [(0, 0), (5, 0), (0, 5), (5, 5)]   # 2 x 2 houses around a courtyard (as in the cluster plan)
-K, OX, OY = 2.55, 22, 6.5
+GRAD = [(1, 'PRIVATE', 'Home · rooms &amp; roof terrace'),
+        (2, 'SEMI-PRIVATE', 'Threshold · door &amp; otla'),
+        (3, 'SEMI-PUBLIC', 'Shared courtyard'),
+        (4, 'PUBLIC', 'Street · market')]
+CONCEPTS = ['SOCIAL<br>CONNECTION', 'PRIVACY &amp;<br>INDIVIDUALITY', 'INCREMENTAL<br>GROWTH',
+            'PRODUCTIVE<br>LIVING', 'COMMUNITY<br>&amp; NATURE', 'SPATIAL<br>CONTINUITY']
+
+# ------------------------------------------------------------------ hero geometry
+HX, HY, HW, HH = -6, 116, 222, 208           # hero box (mm)
+SC = max(HW / 2880, HH / 2040)               # mm per hero pixel (object-fit: cover)
+OFFX = -(2880 * SC - HW) * .55               # object-position 55%
 
 
-def axo(level):
-    s = []
-    # street ring
-    if level == 4:
-        s.append(ground(-2.2, -2.2, 12.4, 12.4, K, OX, OY, TC, .85))
-        s.append(ground(-0.6, -0.6, 9.2, 9.2, K, OX, OY, BG))
-    else:
-        s.append(ground(-2.2, -2.2, 12.4, 12.4, K, OX, OY, 'none', 1, LINE, '.6 .5'))
-    # courtyard cross
-    cfill, cop = ('#E9DFD1', 1)
-    if level == 3:
-        cfill, cop = TC, .9
-    s.append(ground(3, -0.6, 2, 9.2, K, OX, OY, cfill, cop))
-    s.append(ground(-0.6, 3, 9.2, 2, K, OX, OY, cfill, cop))
-    # thresholds: entrance platform + door on each visible courtyard-facing wall
-    THR = {(0, 0): [('x', 3, 1.0), ('y', 3, 1.0)], (5, 0): [('y', 3, 6.0)], (0, 5): [('x', 3, 6.0)]}
-    pp = lambda a, b, c: P(a, b, c, K, OX, OY)
-    for bx, by in sorted(BLOCKS, key=lambda b: b[0] + b[1]):
-        mode = 'solid' if (level == 1 and (bx, by) == (5, 5)) else 'ghost'
-        if level == 3 and (bx, by) == (5, 5):   # courtyard life sits behind the front house
-            s.append(tree(4, 4, K, OX, OY, h=3.6))
-            s.append(person(3.6, 2.2, K, OX, OY)); s.append(person(2.2, 3.6, K, OX, OY))
-        s.append(box(bx, by, 3, 3, 2.6, K, OX, OY, mode))
-        if level == 2:
-            for ax, c, t in THR.get((bx, by), []):
-                if ax == 'x':
-                    s.append(box(c, t, .75, 1.0, .22, K, OX, OY, 'solid'))
-                    s.append(poly([pp(c, t + .3, .22), pp(c, t + .7, .22), pp(c, t + .7, 1.45), pp(c, t + .3, 1.45)], CH, CH, .1))
-                else:
-                    s.append(box(t, c, 1.0, .75, .22, K, OX, OY, 'solid'))
-                    s.append(poly([pp(t + .3, c, .22), pp(t + .7, c, .22), pp(t + .7, c, 1.45), pp(t + .3, c, 1.45)], CH, CH, .1))
-    if level == 2:
-        s.append(person(4.1, 1.6, K, OX, OY)); s.append(person(1.5, 4.2, K, OX, OY))
-    if level == 4:
-        s.append(person(9.3, 4.2, K, OX, OY)); s.append(person(4.2, 9.3, K, OX, OY)); s.append(person(9.3, 8.6, K, OX, OY))
-    if level == 1:
-        s.append(person(6.6, 6.4, K, OX, OY, BG))
-    return f'<svg viewBox="0 0 44 31" class="axo">{"".join(s)}</svg>'
+def hp(px, py):
+    return HX + OFFX + px * SC, HY + py * SC
 
 
-# ---------------------------------------------------------------- principle pictograms (24x24, white on terracotta)
-ST = 'fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"'
-ICONS = {
-    1: f'<g {ST}><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7.2 10.3 10.6M17.7 7.2 13.7 10.6M6.3 16.8 10.3 13.4M17.7 16.8 13.7 13.4"/></g>',
-    2: f'<g {ST}><rect x="4" y="4" width="16" height="16"/><path d="M4 12 12 4 20 12 12 20Z"/><path d="M8 8 16 16M16 8 8 16" stroke-width=".8"/></g>',
-    3: f'<g {ST}><rect x="4" y="13" width="7" height="7"/><rect x="11" y="13" width="7" height="7"/><rect x="4" y="6" width="7" height="7"/><rect x="11" y="6" width="7" height="7" stroke-dasharray="1.6 1.3"/><path d="M20.5 3.5v5M18 6h5" stroke-width="1.1"/></g>',
-    4: f'<g {ST}><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M5 9h14" stroke-width=".9"/><path d="M8.5 12h7" stroke-width=".9"/></g>',
-    5: f'<g {ST}><circle cx="12" cy="9" r="5"/><path d="M12 14v6"/><path d="M3 20h18"/><path d="M3.5 16h4M16.5 16h4" stroke-width="1.6"/></g>',
-    6: f'<g {ST}><rect x="2.5" y="4" width="19" height="16"/><rect x="7" y="7.5" width="10" height="9"/><rect x="10" y="10" width="4" height="4"/><path d="M2.5 4 10 10M21.5 4 14 10M2.5 20 10 14M21.5 20 14 14" stroke-width=".7"/></g>',
-}
+# figures on the street, scaled to the render's perspective (eye-level ~ horizon at y 1110 px)
+HUMANS = [('walk', 1500, 1850, False), ('stand', 1250, 1660, True), ('stand', 1700, 1500, False),
+          ('stand', 1790, 1492, True), ('walk', 1850, 1262, False), ('stand', 2380, 1540, True)]
 
 
-def icon(n):
-    return f'<svg viewBox="0 0 24 24" class="ico">{ICONS[n]}</svg>'
-
-
-# ---------------------------------------------------------------- content
-LEVELS = [
-    (1, 'PRIVATE', 'Individual homes, family life and personal privacy.'),
-    (2, 'SEMI-PRIVATE', 'House entrances, thresholds and controlled neighbour interaction.'),
-    (3, 'SEMI-PUBLIC', 'Shared courtyards, seating, gathering and community activities.'),
-    (4, 'PUBLIC', 'Pedestrian streets, market and wider neighbourhood interaction.'),
-]
-
-PRINCIPLES = [
-    (1, 'SOCIAL CONNECTION', 'Benches face each other; the plaza invites neighbours to stay.', 'p1', '50% 50%'),
-    (2, 'PRIVACY &amp; INDIVIDUALITY', 'Jaali screens and recessed openings filter every gaze.', 'p2', '50% 50%'),
-    (3, 'INCREMENTAL GROWTH', 'Open roofs and stair cores leave room for the next storey.', 'p3', '50% 50%'),
-    (4, 'PRODUCTIVE LIVING', 'The roof terrace hosts work, drying, rest and sleep.', 'p4', '50% 50%'),
-    (5, 'COMMUNITY &amp; NATURE', 'Trees, lawns and play spaces at the heart of the cluster.', 'p5', '50% 50%'),
-    (6, 'SPATIAL CONTINUITY', 'Street, courtyard, threshold, home: one unbroken sequence.', 'p6', '50% 50%'),
-]
-
-# zone markers on the site plan (percent of the cropped top view)
-SITE_MARKS = [(1, 16, 24), (2, 54, 37.5), (3, 41, 41), (4, 93, 56)]
-
-
-CX, CY, R_IMG, R_RING = 148.5, 176, 64, 82   # the shared courtyard circle (mm)
+def people():
+    out = []
+    for kind, px, py, flip in HUMANS:
+        x, y = hp(px, py)
+        h = .87 * (py - 1110) * SC
+        out.append(fig(kind, x, y, h, SAL, 1, flip))
+    return ''.join(out)
 
 
 def build():
-    lv = ''
-    for i, (n, name, txt) in enumerate(LEVELS):
-        x = 80 + i * 51
-        lv += f'''
-  <div class="lvl" style="left:{x}mm">
-    {axo(n)}
-    <div class="lvl-name"><span class="num">{n}</span>{name}</div>
-    <div class="lvl-txt">{txt}</div>
-  </div>'''
-    pr = ''
-    for i, (n, name, cap, img, pos) in enumerate(PRINCIPLES):
-        x = 14 + i * 45.4
-        pr += f'''
-  <div class="pr" style="left:{x}mm">
-    <div class="pr-img"><img src="assets/{img}.jpg" style="object-position:{pos}"></div>
-    <div class="pr-ico">{icon(n)}</div>
-    <div class="pr-name"><span>0{n}</span>{name}</div>
-    <div class="pr-cap">{cap}</div>
-  </div>'''
-    marks = ''.join(f'<div class="mk" style="left:{x}%;top:{y}%">{n}</div>' for n, x, y in SITE_MARKS)
-
-    def home(x, y, w, h, img, pos='50% 50%'):
-        return f'<div class="ph home" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm"><img src="assets/{img}.jpg" style="object-position:{pos}"></div>'
-
-    def tag(n, x, y, title, txt, align='left', light=False):
-        col = 'color:#fff;' if light else ''
-        return (f'<div class="tag" style="left:{x}mm;top:{y}mm;text-align:{align};{col}">'
-                f'<b><span class="num">{n}</span>{title}</b><i>{txt}</i></div>')
-
-    def leader(pts, dot=True):
-        d = ' '.join(f'{a},{b}' for a, b in pts)
-        end = pts[-1]
-        c = f'<circle cx="{end[0]}" cy="{end[1]}" r=".9" fill="{CH}"/>' if dot else ''
-        return f'<polyline points="{d}" fill="none" stroke="{CH}" stroke-width=".18"/>{c}'
+    grad = ''
+    for i, (n, name, sub) in enumerate(GRAD):
+        y = 108 + i * 55
+        grad += f'''
+<div class="gr" style="top:{y}mm">{gradient_sketch(n)}
+  <div class="gname">{name}</div><div class="gsub">({sub})</div></div>'''
+    con = ''
+    for i, name in enumerate(CONCEPTS):
+        x = 14 + i * 44.8
+        sep = f'<div class="ln v" style="left:{x + 44.8}mm;top:354mm;height:44mm"></div>' if i < 5 else ''
+        con += f'<div class="cc" style="left:{x}mm">{concept_sketch(i + 1)}<div class="cname">{name}</div></div>{sep}'
 
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Concept Manifesto — Connection Without Losing Privacy</title>
 <style>
-@page {{ size: 297mm 420mm; margin: 0 }}
-* {{ box-sizing: border-box; margin: 0; padding: 0 }}
-html, body {{ width: 297mm; height: 420mm; background: {BG} }}
-body {{ font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: {CH}; position: relative; overflow: hidden;
-        -webkit-print-color-adjust: exact; print-color-adjust: exact }}
-.abs {{ position: absolute }}
-.grain {{ position:absolute; inset:0; opacity:.33; mix-blend-mode:multiply; pointer-events:none }}
-.ln {{ position:absolute; background:{LINE} }}
-.h {{ height:.12mm }} .v {{ width:.12mm }}
-.kicker {{ font-weight:700; font-size:8.5pt; letter-spacing:.32em }}
-.meta {{ font-size:6.5pt; letter-spacing:.22em; color:#6d6862; text-transform:uppercase }}
-.t1, .t3 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:800; letter-spacing:-.03em; line-height:.86 }}
-.t1 {{ font-size:78pt }}
-.t3 {{ font-size:78pt; color:{TC} }}
-.t2 {{ font-family:'Inter Display','Inter',sans-serif; font-weight:300; font-size:22pt; letter-spacing:.06em; line-height:1.02; color:{BROWN} }}
-.stmt {{ font-size:10pt; line-height:1.5; color:{CH} }}
-.stmt b {{ font-weight:600 }}
-/* collage */
-.ph {{ position:absolute; overflow:hidden }}
-.ph img {{ width:100%; height:100%; object-fit:cover; display:block }}
-.home {{ outline:.6mm solid {BG}; box-shadow: 0 .6mm 2mm rgba(40,30,20,.16) }}
-.home img, .bw img {{ filter: grayscale(1) sepia(.15) contrast(1.12) brightness(1.03) }}
-.disk {{ position:absolute; border-radius:50%; overflow:hidden; box-shadow: 0 1mm 4mm rgba(40,30,20,.22) }}
-.disk img {{ width:100%; height:100%; object-fit:cover; filter: saturate(.8) sepia(.1) contrast(1.05) }}
-.tcb {{ position:absolute; background:{TC} }}
-.sk {{ position:absolute; pointer-events:none }}
-.sk img {{ width:100%; height:100%; object-fit:cover; display:block }}
-.tag {{ position:absolute; width:58mm }}
-.tag b {{ display:flex; align-items:center; gap:1.8mm; font-size:8pt; font-weight:700; letter-spacing:.16em }}
-.tag[style*='#fff'] i {{ color:#f7e9df }}
-.tag[style*='#fff'] .num {{ background:#fff; color:{TC} }}
-.tag i {{ display:block; font-style:normal; font-size:7pt; line-height:1.4; color:#4a4642; margin-top:1.2mm; padding-left:6mm }}
-.num {{ display:inline-flex; flex:none; width:4.2mm; height:4.2mm; border-radius:50%; background:{CH}; color:#fff; font-size:6.5pt;
-        align-items:center; justify-content:center; letter-spacing:0; font-weight:700 }}
-.sh {{ position:absolute; display:flex; align-items:baseline; gap:3mm }}
-.sh .n {{ font-size:7pt; font-weight:700; color:{TC}; letter-spacing:.1em }}
-.sh .t {{ font-size:9pt; font-weight:700; letter-spacing:.3em }}
-.sh .s {{ font-size:6.6pt; color:#6d6862; letter-spacing:.06em }}
-/* hierarchy row */
-.site {{ position:absolute; overflow:hidden }}
-.site img {{ width:100%; height:100%; display:block; filter: saturate(.55) sepia(.12) contrast(1.05) }}
-.mk {{ position:absolute; width:4.2mm; height:4.2mm; margin:-2.1mm 0 0 -2.1mm; border-radius:50%; background:{CH}; color:#fff;
-       font-size:6.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; border:.3mm solid #fff }}
-.lvl {{ position:absolute; top:302mm; width:47mm }}
-.axo {{ width:44mm; height:31mm; display:block }}
-.lvl-name {{ font-size:8pt; font-weight:700; letter-spacing:.16em; display:flex; align-items:center; gap:2mm; margin-top:1mm }}
-.lvl-txt {{ font-size:6.9pt; line-height:1.42; color:#4a4642; margin-top:1.2mm; padding-left:6.2mm }}
-/* principles */
-.pr {{ position:absolute; top:360mm; width:41.6mm }}
-.pr-img {{ width:41.6mm; height:21mm; overflow:hidden }}
-.pr-img img {{ width:100%; height:100%; object-fit:cover; filter: saturate(.55) sepia(.14) contrast(1.06) }}
-.pr-ico {{ position:absolute; left:0; top:14.5mm; width:9.5mm; height:9.5mm; background:{TC}; padding:1.5mm }}
-.ico {{ width:100%; height:100%; display:block }}
-.pr-name {{ margin-top:4.6mm; font-size:7.2pt; font-weight:700; letter-spacing:.11em; line-height:1.25 }}
-.pr-name span {{ color:{TC}; margin-right:1.6mm }}
-.pr-cap {{ font-size:6.8pt; line-height:1.4; color:#4a4642; margin-top:1.1mm }}
-.foot {{ position:absolute; top:411mm; left:14mm; right:14mm; display:flex; justify-content:space-between; font-size:6.2pt;
-         letter-spacing:.2em; color:#6d6862; text-transform:uppercase }}
+@font-face {{ font-family:'Arch'; src:url('fonts/ArchitectsDaughter.woff2') format('woff2') }}
+@page {{ size:297mm 420mm; margin:0 }}
+* {{ box-sizing:border-box; margin:0; padding:0 }}
+html, body {{ width:297mm; height:420mm }}
+body {{ position:relative; overflow:hidden; background:{PAPER} url('assets/paper.jpg') center/cover; color:{INK};
+       font-family:'Arch', 'Comic Neue', cursive; -webkit-print-color-adjust:exact; print-color-adjust:exact }}
+.abs {{ position:absolute }}
+.ln {{ position:absolute; background:{INK} }}
+.h {{ height:.25mm }} .v {{ width:.2mm; opacity:.55 }}
+.kick {{ font-size:17pt; letter-spacing:.04em }}
+.t1 {{ font-size:60pt; line-height:1; letter-spacing:.01em }}
+.t2 {{ font-size:36pt; line-height:1; letter-spacing:.01em }}
+.stmt {{ font-size:13.5pt; line-height:1.45 }}
+.cap {{ font-size:9pt; color:#55524e }}
+.sec {{ font-size:15pt; letter-spacing:.03em }}
+.gr {{ position:absolute; left:224mm; width:60mm; text-align:center }}
+.gsk {{ width:60mm; height:31mm; display:block }}
+.gname {{ font-size:10.5pt; margin-top:.6mm; letter-spacing:.04em }}
+.gsub {{ font-size:8.4pt; color:#55524e }}
+.cc {{ position:absolute; top:356mm; width:44.8mm; text-align:center }}
+.csk {{ width:44mm; height:23.5mm; display:block; margin:0 auto }}
+.cname {{ font-size:9.6pt; line-height:1.25; margin-top:2mm; letter-spacing:.03em }}
+.hero {{ position:absolute; overflow:hidden }}
+.hero img {{ width:100%; height:100%; object-fit:cover; object-position:55% 50%; display:block }}
 </style></head>
 <body>
-<svg class="grain" width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
-<feColorMatrix values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .40  0 0 0 .16 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<!-- ================= HEADER ================= -->
-<div class="abs kicker" style="left:14mm;top:12mm">CONCEPT MANIFESTO</div>
-<div class="abs meta" style="right:14mm;top:12.6mm">Housing Cluster &nbsp;·&nbsp; Sheet 01</div>
-<div class="ln h" style="left:14mm;right:14mm;top:18mm"></div>
-<div class="abs t1" style="left:12.6mm;top:23mm">CONNECTION</div>
-<div class="abs t2" style="left:14.4mm;top:52.5mm">WITHOUT<br>LOSING</div>
-<div class="abs t3" style="left:65mm;top:50.5mm">PRIVACY</div>
-<div class="tcb" style="left:205mm;top:24mm;width:3.2mm;height:21mm"></div>
-<div class="abs stmt" style="left:212mm;top:23mm;width:71mm">
-  Creating an <b>interconnected living environment</b> where homes, people and shared spaces come together,
-  while preserving the <b>privacy and individuality</b> of every household.</div>
-<div class="abs meta" style="left:212mm;top:61mm;width:71mm;line-height:1.6;letter-spacing:.14em">
-  Read from the centre out: <b style="color:{TC}">courtyard</b> · threshold · home · street</div>
+<!-- ============ HEADER ============ -->
+<div class="abs kick" style="left:16mm;top:13mm">CONCEPT MANIFESTO</div>
+<div class="ln h" style="left:14mm;top:22.5mm;width:84mm"></div>
+<div class="abs t1" style="left:14mm;top:28mm">CONNECTION</div>
+<img class="abs" src="assets/wash.png" style="left:12mm;top:51.5mm;width:176mm;height:28mm">
+<div class="abs t2" style="left:18mm;top:57mm">WITHOUT LOSING PRIVACY</div>
+<div class="ln" style="left:22mm;top:87mm;width:.3mm;height:34mm"></div>
+<div class="abs stmt" style="left:27mm;top:85mm;width:86mm">Creating an interconnected living environment where homes,
+people and shared spaces come together, while preserving the privacy and individuality of every household.</div>
 
-<!-- ================= COLLAGE: the courtyard circle and the homes around it ================= -->
-<div class="ln h" style="left:14mm;right:14mm;top:74mm"></div>
-<!-- the actual cluster plan, traced, sits behind everything -->
-<div class="sk" style="left:{CX-96}mm;top:{CY-75}mm;width:192mm;height:145mm;opacity:.28"><img src="assets/site_top_sketch.png"></div>
-<div class="ln v" style="left:{CX}mm;top:76mm;height:214mm;opacity:.55"></div>
-<div class="ln h" style="left:14mm;right:14mm;top:{CY}mm;opacity:.45"></div>
+<!-- top view -->
+<img class="abs" src="assets/site_top.jpg" style="left:196mm;top:12mm;width:87mm;height:65.7mm;object-fit:cover;filter:saturate(.75) contrast(1.05)">
+<div class="abs cap" style="left:196mm;top:79mm">cluster – top view</div>
 
-<!-- public ground: the park and the street, one continuous band -->
-<div class="ph bw" style="left:14mm;top:244mm;width:112mm;height:44mm"><img src="assets/plaza_canopy.jpg" style="object-position:50% 62%"></div>
-<div class="ph bw" style="left:126mm;top:244mm;width:157mm;height:44mm"><img src="assets/street.jpg" style="object-position:50% 58%"></div>
-<div class="tcb" style="left:14mm;top:288mm;width:269mm;height:1.6mm"></div>
-
-<svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
-  <circle cx="{CX}" cy="{CY}" r="{R_RING}" fill="{BG}" fill-opacity=".72" stroke="{TC}" stroke-width=".3" stroke-dasharray="1.2 1.1"/>
-  <circle cx="{CX}" cy="{CY}" r="{R_RING+11}" fill="none" stroke="{LINE}" stroke-width=".14"/>
+<!-- ============ HERO ============ -->
+<div class="hero" style="left:{HX}mm;top:{HY}mm;width:{HW}mm;height:{HH}mm"><img src="assets/hero_street.png"></div>
+<img class="abs" src="assets/wc_circle.png" style="left:108mm;top:86mm;width:82mm;height:82mm;mix-blend-mode:multiply;opacity:.95">
+<svg class="abs" style="left:0;top:0;width:297mm;height:420mm" viewBox="0 0 297 420">
+  <path d="M104 92Q118 80 128 98" fill="none" stroke="{INK}" stroke-width=".3" stroke-dasharray="1.2 1"/>
+  <g style="mix-blend-mode:multiply" filter="url(#paintf)">{people()}</g>
+  <filter id="paintf"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="2" result="t"/>
+   <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.18" result="m"/>
+   <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
 </svg>
 
-<!-- semi-public: the shared courtyard (Scene 2) as the heart -->
-<div class="disk" style="left:{CX-R_IMG}mm;top:{CY-R_IMG}mm;width:{2*R_IMG}mm;height:{2*R_IMG}mm"><img src="assets/courtyard_overhead.jpg" style="object-position:48% 50%"></div>
+<!-- ============ SPATIAL GRADIENT ============ -->
+<div class="abs sec" style="left:226mm;top:90mm">SPATIAL<br>GRADIENT</div>
+<div class="ln h" style="left:226mm;top:103mm;width:26mm"></div>
+<div class="ln v" style="left:221mm;top:92mm;height:232mm"></div>
+{grad}
 
-<!-- semi-private: terracotta thresholds where each home meets the courtyard -->
-<div class="tcb" style="left:96mm;top:118mm;width:16mm;height:16mm"></div>
-<div class="tcb" style="left:187mm;top:120mm;width:13mm;height:13mm"></div>
-<div class="tcb" style="left:79mm;top:196mm;width:12mm;height:16mm"></div>
-<div class="tcb" style="left:206mm;top:203mm;width:12mm;height:16mm"></div>
-
-<!-- private: the homes, each a distinct frame -->
-{home(24, 82, 80, 46, 'roof_terrace', '30% 55%')}
-{home(196, 84, 78, 44, 'p3', '50% 40%')}
-{home(18, 154, 64, 50, 'jaali_parapet', '40% 50%')}
-{home(214, 150, 56, 66, 'threshold', '50% 40%')}
-
-<!-- the courtyard's own fountain, cut from the render, on the public ground -->
-<img class="abs" src="assets/cut/fountain.png" style="left:{CX-11}mm;top:226mm;height:52mm;filter:saturate(.6) sepia(.15) drop-shadow(0 .8mm 1mm rgba(0,0,0,.25))">
-
-<!-- leaders + tags -->
-<svg class="abs" style="left:0;top:0;width:297mm;height:420mm;pointer-events:none" viewBox="0 0 297 420">
-  {leader([(24, 134), (70, 134), (78, 120)])}
-  {leader([(270, 222), (230, 222), (212, 213)])}
-  {leader([(30, 226), (80, 226), (100, 214)])}
-</svg>
-{tag(1, 24, 135.5, 'PRIVATE &nbsp;·&nbsp; THE HOME', 'Roof terraces, jaali parapets and recessed windows keep family life private.')}
-{tag(2, 222, 223.5, 'SEMI-PRIVATE', 'Thresholds: doors, steps and otla where neighbours meet on the family’s terms.')}
-{tag(3, 18, 227.5, 'SEMI-PUBLIC', 'The shared courtyard: benches, tree, swings.')}
-<div class="tcb" style="left:226mm;top:248mm;width:53mm;height:15mm"></div>
-{tag(4, 228.5, 250.3, 'PUBLIC', 'Pedestrian street and plaza.', light=True)}
-
-<!-- ================= SPATIAL HIERARCHY ================= -->
-<div class="sh" style="left:14mm;top:294mm"><span class="n">02</span><span class="t">SPATIAL HIERARCHY</span>
-  <span class="s">The same four layers, on the actual cluster plan and in axonometric.</span></div>
-<div class="site" style="left:14mm;top:302mm;width:60mm;height:45.3mm"><img src="assets/site_top.jpg">{marks}</div>
-{lv}
-
-<!-- ================= PRINCIPLES ================= -->
-<div class="ln h" style="left:14mm;right:14mm;top:351mm"></div>
-<div class="sh" style="left:14mm;top:354mm"><span class="n">03</span><span class="t">KEY ARCHITECTURAL PRINCIPLES</span></div>
-{pr}
-
-<div class="ln h" style="left:14mm;right:14mm;top:407.5mm"></div>
-<div class="foot"><span>Connection without losing privacy</span><span>Images: project D5 renders &nbsp;·&nbsp; plan sketch traced from the model</span><span>A3 &nbsp;·&nbsp; 01</span></div>
+<!-- ============ KEY CONCEPTS ============ -->
+<div class="abs sec" style="left:16mm;top:336mm">KEY CONCEPTS</div>
+<div class="ln h" style="left:14mm;top:345mm;width:269mm;opacity:.7"></div>
+{con}
+<div class="abs cap" style="left:14mm;top:409mm">Hero: project D5 render, Scene 5 street · Top view: project cluster model · Figures for scale</div>
 </body></html>'''
     open('manifesto.html', 'w').write(html)
 

@@ -18,3 +18,11 @@ Rebuild:
     python3 scripts/clean_renders.py src && python3 scripts/make_assets.py && python3 scripts/build_sheet.py && node scripts/render.js 300
 
 Fonts: Inter / Inter Display.
+
+## Versions
+- `manifesto.html` (`scripts/build_sheet.py`): hand-drawn style with the ink-wash street hero.
+- `manifesto_palette.html` (`scripts/build_sheet_palette.py`): the courtyard-circle collage in the rose / sage / terracotta / peach palette
+  (#B68275, #B2B4A9, #CA7966, #E4B7A0, cream #FDE7D3; text #4E3631). Render it with:
+
+      python3 scripts/build_sheet_palette.py && node scripts/render.js 300 manifesto_palette.html Concept_Manifesto_A3_palette
+- `scripts/build_sheet_v2.py`: the same collage in the original terracotta colours (writes `manifesto_v2.html`).
